@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مصمم الأسئلة الامتحانية</title>
+<meta name="description" content="صمّم ورقة امتحان A4 بالعربي أو الإنجليزي: أسئلة متنوعة، إطارات، معادلات، آيات، وتصدير PDF وWord وصورة ومشاركة. يعمل دون إنترنت.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -115,7 +116,7 @@ textarea.in{resize:none;overflow:hidden;display:block}
 .qbody>*+*{margin-top:12px}
 .sec-t{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--brand-dk);margin-bottom:8px}
 .sub{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}
-.link-btn{border:0;background:none;color:var(--brand);font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:8px}
+.link-btn{min-height:36px;border:0;background:none;color:var(--brand);font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:8px}
 .link-btn:hover{background:var(--brand-soft)}
 .imgbox{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)}
 .drop{display:flex;gap:8px;align-items:center;justify-content:center;border:2px dashed var(--line2);border-radius:10px;padding:14px;color:var(--ink2);cursor:pointer;background:#fff;font-weight:600}
@@ -162,7 +163,7 @@ select.in{padding-block:0;height:40px}
 .scaler{position:relative;margin:0 auto}
 
 /* ============ الورقة (A4) ============ */
-.a4-page{position:absolute;top:0;left:0;transform-origin:top left;width:210mm;min-height:297mm;max-height:297mm;padding:12mm 14mm;background:#fff;color:#000;box-shadow:0 12px 30px -6px rgba(15,30,70,.28);box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;isolation:isolate;font-size:16px;line-height:1.5}
+.a4-page{overflow-wrap:anywhere;word-break:break-word;position:absolute;top:0;left:0;transform-origin:top left;width:210mm;min-height:297mm;max-height:297mm;padding:12mm 14mm;background:#fff;color:#000;box-shadow:0 12px 30px -6px rgba(15,30,70,.28);box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;isolation:isolate;font-size:16px;line-height:1.5}
 .exam-paper-font-ar{font-family:'Amiri','Traditional Arabic',serif}
 .exam-paper-font-en{font-family:'Times New Roman',Times,serif}
 .a4-page img{max-width:100%;vertical-align:middle}
@@ -550,8 +551,8 @@ a.opt{text-decoration:none;color:inherit}
           <h3 class="card-t">مجموع الدرجات</h3>
           <span class="score-chip" id="scStatus"></span>
           <div class="grid2">
-            <div><span class="lab-s">الدرجة الكلية المطلوبة</span><input class="in" type="number" min="0" step="any" id="scTarget" placeholder="مثال: 100" oninput="setScoring('target',this.value)"></div>
-            <div><span class="lab-s">يُجاب عن (عدد الأسئلة)</span><input class="in" type="number" min="0" step="1" id="scPick" placeholder="كل الأسئلة" oninput="setScoring('pick',this.value)"></div>
+            <div><span class="lab-s">الدرجة الكلية المطلوبة</span><input class="in" type="number" min="0" step="any" id="scTarget" aria-label="الدرجة الكلية المطلوبة" placeholder="مثال: 100" oninput="setScoring('target',this.value)"></div>
+            <div><span class="lab-s">يُجاب عن (عدد الأسئلة)</span><input class="in" type="number" min="0" step="1" id="scPick" aria-label="عدد الأسئلة المطلوب الإجابة عنها" placeholder="كل الأسئلة" oninput="setScoring('pick',this.value)"></div>
           </div>
           <p class="hint" id="scList"></p>
           <button type="button" class="btn btn-primary sm" onclick="scoreToInfo()">اكتب الدرجة في خانة «الدرجة» بالورقة</button>
@@ -600,12 +601,12 @@ a.opt{text-decoration:none;color:inherit}
         <section class="card cc-teal">
           <h3 class="card-t">علامة مائية</h3>
           <label class="chk" style="margin:0"><input type="checkbox" id="wmOn" onchange="setWm('on',this.checked)"> إظهار علامة مائية خلف النص</label>
-          <input class="in" type="text" id="wmText" maxlength="40" style="margin-top:10px" placeholder="نص العلامة، مثل: نموذج أ" oninput="setWm('text',this.value)">
+          <input class="in" type="text" id="wmText" aria-label="نص العلامة المائية" maxlength="40" style="margin-top:10px" placeholder="نص العلامة، مثل: نموذج أ" oninput="setWm('text',this.value)">
           <div class="wm-grid">
-            <div><span class="lab-s">الحجم</span><div class="rng"><input type="range" id="wmSize" min="30" max="200" step="2" oninput="setWm('size',this.value)"></div></div>
-            <div><span class="lab-s">الشفافية</span><div class="rng"><input type="range" id="wmOp" min="3" max="50" step="1" oninput="setWm('op',this.value)"></div></div>
-            <div><span class="lab-s">الميلان</span><div class="rng"><input type="range" id="wmRot" min="-90" max="90" step="5" oninput="setWm('rot',this.value)"></div></div>
-            <div><span class="lab-s">اللون</span><input type="color" id="wmColor" value="#777777" oninput="setWm('color',this.value)"></div>
+            <div><span class="lab-s">الحجم</span><div class="rng"><input type="range" id="wmSize" aria-label="حجم العلامة المائية" min="30" max="200" step="2" oninput="setWm('size',this.value)"></div></div>
+            <div><span class="lab-s">الشفافية</span><div class="rng"><input type="range" id="wmOp" aria-label="شفافية العلامة المائية" min="3" max="50" step="1" oninput="setWm('op',this.value)"></div></div>
+            <div><span class="lab-s">الميلان</span><div class="rng"><input type="range" id="wmRot" aria-label="ميلان العلامة المائية" min="-90" max="90" step="5" oninput="setWm('rot',this.value)"></div></div>
+            <div><span class="lab-s">اللون</span><input type="color" id="wmColor" aria-label="لون العلامة المائية" value="#777777" oninput="setWm('color',this.value)"></div>
           </div>
         </section>
         <section class="card cc-green">
@@ -620,6 +621,13 @@ a.opt{text-decoration:none;color:inherit}
           </div>
           <div id="flPanel"></div>
           <p class="hint">اسحب العنصر على الورقة لتحريكه، والمقبض الأزرق ◢ للتكبير، والبرتقالي ● للتدوير، والأحمر × للحذف. تظهر هذه العناصر في PDF والصورة (وليس Word).</p>
+        </section>
+        <section class="card cc-green">
+          <h3 class="card-t">نسخة احتياطية</h3>
+          <p class="hint" style="margin:0 0 8px">أوراقك تُحفظ في متصفحك فقط. إن مسحتَ بيانات المتصفح أو غيّرت الجهاز تضيع، فاحفظ نسخة في ملف.</p>
+          <div class="grid2"><button type="button" class="btn btn-primary sm" onclick="backupSave()">⬇ حفظ نسخة (ملف)</button>
+          <label class="btn sm" style="cursor:pointer">⬆ استرجاع نسخة<input type="file" accept="application/json,.json" hidden onchange="backupLoad(event)"></label></div>
+          <button type="button" class="btn sm" style="width:100%;margin-top:8px" onclick="showStartChoice()">↺ إظهار شاشة اختيار طريقة الكتابة (يدوي / المساعد)</button>
         </section>
         <section class="card cc-blue">
           <h3 class="card-t">قالب اللغة</h3>
@@ -931,7 +939,7 @@ function fieldHTML(t, label, opt) {
     '<div class="fld-head"><label class="fld-label">' + label + '</label><div class="fld-tools">' + (opt.extra || '') +
     '<button type="button" class="icon-btn mic" title="إملاء صوتي" aria-label="إملاء صوتي" onclick="dictate(this,\'' + t + '\')">' + ic('mic') + '</button>' +
     '</div></div>' +
-    '<div class="fld-row"><textarea class="in grow" rows="1" data-t="' + t + '"' + (opt.multi ? ' data-multi="1"' : '') + ' style="' + lookCss(o, K) + '" oninput="onTxt(this,\'' + t + '\')" onkeydown="onKey(event,this,\'' + t + '\')">' + escapeHtml(val) + '</textarea>' + score + '</div></div>';
+    '<div class="fld-row"><textarea class="in grow" rows="1" aria-label="' + escapeHtml(String(label).replace(/<[^>]*>/g, '')) + '" data-t="' + t + '"' + (opt.multi ? ' data-multi="1"' : '') + ' style="' + lookCss(o, K) + '" oninput="onTxt(this,\'' + t + '\')" onkeydown="onKey(event,this,\'' + t + '\')">' + escapeHtml(val) + '</textarea>' + score + '</div></div>';
 }
 
 /* ---------- معالجات الحقول ---------- */
@@ -1236,7 +1244,7 @@ function infoEditorHTML() {
   var rows = INFO_K.map(function (k) {
     var it = info[k], hasVal = k !== 'name' && k !== 'section';
     return '<div class="info-edit"><label class="chk" style="margin:0"><input type="checkbox"' + (it.on ? ' checked' : '') + ' onchange="setInfoItem(\'' + k + '\',this.checked)"> ' + L[k] + '</label>' +
-      (hasVal ? '<input class="in" type="text" maxlength="40" placeholder="فارغ = خط منقط يملؤه الطالب" value="' + escapeHtml(it.val) + '" oninput="setInfoVal(\'' + k + '\',this)">' : '<span class="hint" style="margin:0">خط منقط يملؤه الطالب</span>') + '</div>';
+      (hasVal ? '<input class="in" type="text" maxlength="40" aria-label="' + L[k] + '" placeholder="فارغ = خط منقط يملؤه الطالب" value="' + escapeHtml(it.val) + '" oninput="setInfoVal(\'' + k + '\',this)">' : '<span class="hint" style="margin:0">خط منقط يملؤه الطالب</span>') + '</div>';
   }).join('');
   return '<section class="card"><h3 class="card-t">بيانات الطالب والزمن</h3><label class="chk" style="margin:0 0 4px"><input type="checkbox"' + (info.on ? ' checked' : '') + ' onchange="setInfoOn(this.checked)"> إظهار سطر بيانات الطالب تحت بيانات المدرسة</label>' + rows + '</section>';
 }
@@ -1747,7 +1755,8 @@ function measure() {
 
 /* ---------- الحفظ التلقائي ---------- */
 var saveTimer;
-function setSaveState(ok) { var s = $('saveState'); s.className = 'save-state' + (ok ? '' : ' err'); s.innerHTML = ok ? ic('check') + 'محفوظ تلقائياً' : ic('alert') + 'تعذّر الحفظ (الصور كبيرة)'; }
+var lastSaveWarn = 0;
+function setSaveState(ok) { if (!ok && Date.now() - lastSaveWarn > 30000) { lastSaveWarn = Date.now(); toast('⚠ تعذّر الحفظ التلقائي (المساحة ممتلئة أو التخزين معطّل). صدّر ورقتك كـ Word أو PDF أو احفظ نسخة احتياطية'); } var s = $('saveState'); s.className = 'save-state' + (ok ? '' : ' err'); s.innerHTML = ok ? ic('check') + 'محفوظ تلقائياً' : ic('alert') + 'تعذّر الحفظ (الصور كبيرة)'; }
 function changed() { scheduleMeasure(); updateScore(); clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 500); }
 function saveState() {
   try {
@@ -1821,7 +1830,9 @@ function setPane(p) {
 function renderAll() { renderHeaderEditor(); renderQuestionsEditor(); updatePaper(); renderPaperQuestions(); stylePages(); syncControls(); updateScore(); refreshFmtBox(); renderFlPanel(); scheduleMeasure(); }
 
 /* ---------- التصدير ---------- */
+function emptyGuard(){ if (!questions.length) { toast('الورقة لا تحتوي أي سؤال بعد — أضف سؤالاً أولاً (أو استخدم المساعد 🤖)'); return true; } return false; }
 function exportToPDF() {
+  if (emptyGuard()) return;
   /* على الشاشات الصغيرة تكون المعاينة مخفية أثناء التحرير، فلا يمكن قياس الأسئلة وتقسيمها على الصفحات
      (كانت الطباعة تخرج ورقة واحدة مقصوصة). نُظهر المعاينة أولاً ثم نقيس. */
   if (!$('examPaper').offsetHeight) setPane('preview');
@@ -2155,6 +2166,7 @@ async function renderPagesToBlobs() {
   return out;
 }
 async function exportToImage() {
+  if (emptyGuard()) return;
   try {
     var blobs = await renderPagesToBlobs();
     blobs.forEach(function (b, i) { setTimeout(function () { dl(b, fileBase() + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png'); }, i * 450); });
@@ -2163,6 +2175,7 @@ async function exportToImage() {
 }
 var shareFiles = [];
 async function shareExam() {
+  if (emptyGuard()) return;
   try {
     var blobs = await renderPagesToBlobs();
     shareFiles = blobs.map(function (b, i) { return new File([b], fileBase() + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png', { type: 'image/png' }); });
@@ -2178,7 +2191,7 @@ function doNativeShare() {
   navigator.share({ files: shareFiles, title: headerFields.ExamType.text || 'ورقة امتحانية' }).then(closeShare).catch(function (e) { if (!e || e.name !== 'AbortError') toast('تعذّرت المشاركة'); });
 }
 function saveShared() { shareFiles.forEach(function (f, i) { setTimeout(function () { dl(f, f.name); }, i * 450); }); }
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeShare(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeShare(); if (!$('botPanel').hidden) closeBot(); } });
 
 function initDesign() {
   document.documentElement.style.setProperty('--fc', settings.frameColor);
@@ -2186,6 +2199,7 @@ function initDesign() {
 }
 
 function exportToWord() {
+  if (emptyGuard()) return;
   __wordMode = true;
   try { exportToWord0(); } finally { __wordMode = false; }
   if (floaters.length || settings.wm.on) toast('الصور والأشكال الحرّة والعلامة المائية تظهر في PDF والصورة فقط');
@@ -2377,6 +2391,37 @@ function botExportMenu() {
   var run = function (fn) { return function () { closeBot(); setPane('preview'); setTimeout(fn, 350); }; };
   botSay('كيف تريد إخراج الورقة؟', [['📄 حفظ PDF', run(function () { toast('اختر «حفظ كـ PDF» من نافذة الطباعة'); exportToPDF(); })], ['🖨 طباعة', run(exportToPDF)], ['🖼 صورة', run(exportToImage)], ['📝 ملف Word', run(exportToWord)], ['📲 مشاركة (واتساب / تيليجرام)', run(shareExam)], ['رجوع', botDone]]);
   bot.on = null;
+}
+
+
+
+/* إبقاء مربع كتابة المساعد فوق لوحة المفاتيح (iOS) */
+(function () {
+  var vv = window.visualViewport; if (!vv) return;
+  function fitBot() { var bp = document.getElementById('botPanel'); if (!bp || bp.hidden) return; bp.style.top = vv.offsetTop + 'px'; bp.style.height = vv.height + 'px'; bp.style.bottom = 'auto'; botScroll(); }
+  vv.addEventListener('resize', fitBot); vv.addEventListener('scroll', fitBot);
+})();
+function showStartChoice() { lsSet('qd.start', null); $('wlRemember').checked = false; $('welcome').hidden = false; }
+/* ---------- نسخة احتياطية ---------- */
+function backupSave() {
+  try {
+    saveState(); var raw = localStorage.getItem(KEY) || '{}';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
+    a.download = 'ورقة-امتحان-نسخة-احتياطية.json'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('تم تجهيز ملف النسخة الاحتياطية');
+  } catch (e) { toast('تعذّر حفظ النسخة'); }
+}
+function backupLoad(ev) {
+  var f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    try {
+      var o = JSON.parse(rd.result); if (!o || typeof o !== 'object' || !Array.isArray(o.questions)) throw new Error('bad');
+      if (!confirm('سيتم استبدال الورقة الحالية بالنسخة الاحتياطية. هل تريد المتابعة؟')) return;
+      localStorage.setItem(KEY, rd.result); location.reload();
+    } catch (e) { toast('هذا الملف ليس نسخة احتياطية صالحة'); }
+  };
+  rd.readAsText(f);
 }
 
 /* ---------- تثبيت التطبيق ---------- */
