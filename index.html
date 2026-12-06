@@ -45,6 +45,12 @@ button{cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:700;white-space:nowrap;transition:background .15s,transform .05s,box-shadow .15s}
 .btn:active{transform:translateY(1px)}
 .btn-gold{background:var(--gold);border-color:var(--gold);color:#1b2540}
+.btn-word{background:#2b6fe3;border-color:#2b6fe3;color:#fff}
+.btn-word:hover{background:#1f5fd0}
+.btn-img{background:#8a3fd1;border-color:#8a3fd1;color:#fff}
+.btn-img:hover{background:#7630bd}
+.btn-share{background:#12a05c;border-color:#12a05c;color:#fff}
+.btn-share:hover{background:#0d8a4d}
 .btn-gold:hover{background:#ecc052}
 .btn-line{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
 .btn-line:hover{background:rgba(255,255,255,.2)}
@@ -59,15 +65,13 @@ button{cursor:pointer}
 
 /* ============ لوحة التحرير ============ */
 .editor{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--panel);border-inline-end:1px solid var(--line)}
-.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);flex:none}
-.tab{flex:1;border:0;background:transparent;padding:12px 4px 10px;font-weight:700;color:var(--ink2);border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px}
-.tab:hover{color:var(--brand)}
-.tab.on{color:var(--brand);border-bottom-color:var(--brand);background:linear-gradient(#fff,#f3f7ff)}
 .badge{background:var(--brand-soft);color:var(--brand);border-radius:99px;font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
 .tab-body{flex:1;overflow:auto;padding:14px;background:var(--soft);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:var(--sh)}
+.card[class*="cc-"]{border-top:4px solid var(--cc)}
+.cc-purple{--cc:#8a3fd1}.cc-orange{--cc:#e8730c}.cc-teal{--cc:#0b8f8f}.cc-green{--cc:#12935a}.cc-blue{--cc:#1d4fc4}.cc-red{--cc:#d93a3a}
 .card-t{margin:0 0 10px;font-size:13px;color:var(--brand-dk);font-weight:800;display:flex;align-items:center;gap:7px}
-.card-t::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--gold)}
+.card-t::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--cc,var(--gold))}
 .hint{font-size:12px;color:var(--ink2);margin:8px 0 0}
 .qbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .qbar h3{margin:0;font-size:15px;color:var(--brand-dk)}
@@ -85,7 +89,6 @@ button{cursor:pointer}
 .icon-btn:hover:not(:disabled){background:var(--brand-soft);color:var(--brand)}
 .icon-btn:disabled{opacity:.3;cursor:default}
 .icon-btn.danger:hover:not(:disabled){background:#fdecee;color:var(--danger)}
-.fmt-open .fmt-btn{background:var(--brand-soft);color:var(--brand)}
 .mic.listening{background:var(--ok);color:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.55}}
 .fld-row{display:flex;gap:6px;align-items:flex-start}
@@ -93,24 +96,6 @@ button{cursor:pointer}
 .in:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,79,196,.16)}
 textarea.in{resize:none;overflow:hidden;display:block}
 .in.score{width:76px;flex:none;text-align:center}
-.fmt{display:flex;margin-top:6px;padding:5px 6px;background:#f6f8ff;border:1px solid #dbe3f7;border-radius:10px;gap:5px;align-items:center;flex-wrap:wrap}
-.fmt-lab{font-size:11px;font-weight:700;color:var(--ink2);margin-inline-end:2px}
-.tb{min-width:34px;height:34px;border:1px solid var(--line2);background:#fff;border-radius:8px;display:inline-grid;place-items:center;font-weight:800;padding:0 6px}
-.tb:hover{border-color:var(--brand)}
-.tb{--c:#1d4fc4;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff)}
-.tb.b{--c:#1d4fc4}.tb.i{--c:#14935a}.tb.u{--c:#e0730b}.tb.nobg{--c:#6b7488}
-.tb.active{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 45%,transparent)}
-.clr-txt{border-color:#f0b4b4;background:#fff1f1}.clr-bg{border-color:#f0dc8a;background:#fff9d6}
-.sel-size{border-color:#c9b6ee;background:#f5efff;color:#6a3fc4}
-.tb.i{font-style:italic;font-family:Georgia,serif}
-.tb.u{text-decoration:underline}
-.clr{position:relative;width:34px;height:34px;border:1px solid var(--line2);border-radius:8px;background:#fff;display:inline-grid;place-items:center;overflow:hidden;cursor:pointer}
-.clr input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
-.clr-a{font-weight:800;font-size:15px;line-height:1;border-bottom:3px solid currentColor;padding-bottom:1px}
-.clr-sw{width:19px;height:19px;border-radius:5px;border:1px solid rgba(0,0,0,.25)}
-.clr-bg.none .clr-sw{background:repeating-linear-gradient(45deg,#fff 0 4px,#e3e6ec 4px 8px)!important}
-.sel-size{height:34px;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:0 8px;font-weight:700;min-width:58px}
-.fmt-sep{width:1px;height:20px;background:var(--line2)}
 
 /* ============ بطاقات الأسئلة ============ */
 .qcard{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
@@ -149,12 +134,13 @@ textarea.in{resize:none;overflow:hidden;display:block}
 select.in{padding-block:0;height:40px}
 
 /* ============ أطر الصفحة ============ */
-.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bopt{border:2px solid var(--line);border-radius:11px;background:#fff;padding:9px 4px 7px;display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink2)}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.bopt{border:2px solid var(--line);border-radius:11px;background:#fff;padding:8px 2px 6px;display:grid;justify-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink2)}
 .bopt:hover{border-color:#9db7f0}
 .bopt.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
 .bpv{width:34px;height:46px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.bpv.page-border-ornate{border-width:6px!important}
+.bpv.page-border-ornate,.bpv[class*="page-border-f-"]{border-width:6px!important}
+.bpv.page-border-thick{border-width:3px!important;outline-offset:-6px}
 .bpv.page-border-pdf-exact{border-width:2.5px!important}
 .credit{text-align:center;font-size:12px;color:var(--ink2);margin:16px 0 4px}
 .credit b{color:var(--brand)}
@@ -176,7 +162,7 @@ select.in{padding-block:0;height:40px}
 .scaler{position:relative;margin:0 auto}
 
 /* ============ الورقة (A4) ============ */
-.a4-page{position:absolute;top:0;left:0;transform-origin:top left;width:210mm;min-height:297mm;max-height:297mm;padding:12mm 14mm;background:#fff;color:#000;box-shadow:0 12px 30px -6px rgba(15,30,70,.28);box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;font-size:16px;line-height:1.5}
+.a4-page{position:absolute;top:0;left:0;transform-origin:top left;width:210mm;min-height:297mm;max-height:297mm;padding:12mm 14mm;background:#fff;color:#000;box-shadow:0 12px 30px -6px rgba(15,30,70,.28);box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;isolation:isolate;font-size:16px;line-height:1.5}
 .exam-paper-font-ar{font-family:'Amiri','Traditional Arabic',serif}
 .exam-paper-font-en{font-family:'Times New Roman',Times,serif}
 .a4-page img{max-width:100%;vertical-align:middle}
@@ -184,10 +170,11 @@ select.in{padding-block:0;height:40px}
 .bw-mode{filter:grayscale(100%)!important}
 .bw-mode *{background-color:transparent!important;color:#000!important;border-color:#000!important}
 .page-border-none{border:none!important}
-.page-border-pdf-exact{border:2.5px solid #000!important}
-.page-border-simple{border:1px solid #000!important}
-.page-border-double{border:4px double #000!important;outline:1px solid #000!important;outline-offset:-3px}
-.page-border-dashed{border:2px dashed #000!important}
+.page-border-pdf-exact{border:2.5px solid var(--fc,#000)!important}
+.page-border-simple{border:1px solid var(--fc,#000)!important}
+.page-border-double{border:4px double var(--fc,#000)!important;outline:1px solid var(--fc,#000)!important;outline-offset:-3px}
+.page-border-dashed{border:2px dashed var(--fc,#000)!important}
+.page-border-thick{border:5px solid var(--fc,#000)!important;outline:1.5px solid var(--fc,#000);outline-offset:-10px}
 .page-border-ornate{border:10px solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M0 0h10v10H0zM20 0h10v10H20zM0 20h10v10H0zM20 20h10v10H20z' fill='%23000000'/%3E%3C/svg%3E") 10 repeat!important}
 .paper-content-area{flex:0 0 auto;display:flex;flex-direction:column;justify-content:flex-start}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;text-align:center;padding-bottom:6px;margin-bottom:8px}
@@ -207,12 +194,12 @@ select.in{padding-block:0;height:40px}
 .pq>*+*{margin-top:10px}
 .a4-page.measuring{max-height:none!important;height:auto!important;overflow:visible!important}
 .pg-num{position:absolute;bottom:3.5mm;left:0;right:0;text-align:center;font-size:12px;font-weight:bold;line-height:1;pointer-events:none}
-.question-block{border-bottom:1px solid #000;padding-top:9px;padding-bottom:10px}
+.question-block{position:relative;cursor:pointer;border-bottom:1px solid #000;padding-top:9px;padding-bottom:10px}
 .question-block:first-child{padding-top:4px}
 .question-block:last-child{border-bottom:none;padding-bottom:2px}
 .q-row{display:flex;justify-content:space-between;align-items:baseline}
 .q-score{font-weight:700;margin:0 8px;font-size:14px}
-.q-note{text-align:center;margin:6px 0;font-size:14px;line-height:20px}
+.q-note{text-align:center;margin:6px 0;font-size:14px;line-height:1.5}
 .subitems-list{display:flex;flex-direction:column;gap:10px;margin-top:8px;padding-right:4px;padding-left:4px}
 .subitem-row{line-height:1.45;display:flex;justify-content:space-between;align-items:baseline}
 .flex1{flex:1}
@@ -272,12 +259,13 @@ select.in{padding-block:0;height:40px}
   .editor{border:0}
   .brand small,.save-state,.lbl-long{display:none}
   .lbl-short{display:inline}
+  .tab{font-size:11.5px}
+  .top-actions{gap:6px}
+  .top-actions .btn{padding:0 10px}
   .btn{height:40px;padding:0 12px}
   .topbar{padding-inline:12px}
   .in,.sel-size,select.in{font-size:16px}
   .icon-btn{width:38px;height:38px}
-  .tb,.clr{width:40px;height:40px}.tb{min-width:40px}
-  .sel-size{height:40px}
   .tab-body{padding:12px}
   .stage{padding:14px 10px 40px}
   .zoom{display:none}
@@ -293,7 +281,133 @@ select.in{padding-block:0;height:40px}
   .sheet{width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 }
 
+/* ============ تمييز الأوامر: لكل أمر لونه وشكله ============ */
+.tabs{display:flex;gap:3px;background:#fff;border-bottom:1px solid var(--line);flex:none;padding:6px 6px 0}
+.tab{--tc:#1d4fc4;flex:1;min-width:0;border:0;background:color-mix(in srgb,var(--tc) 8%,#fff);color:var(--tc);padding:7px 2px 6px;font-weight:800;font-size:12px;line-height:1.15;border-radius:12px 12px 0 0;border-bottom:4px solid color-mix(in srgb,var(--tc) 40%,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .15s}
+.tab .ic{width:20px;height:20px}
+.tab:hover{background:color-mix(in srgb,var(--tc) 16%,#fff)}
+.tab.on{background:var(--tc);color:#fff;border-bottom-color:var(--tc)}
+.tab[data-tab="header"]{--tc:#1d4fc4}.tab[data-tab="questions"]{--tc:#e8730c}.tab[data-tab="footer"]{--tc:#12935a}.tab[data-tab="page"]{--tc:#8a3fd1}
+.tab .badge{background:#fff;color:var(--tc);margin-inline-start:3px}
+.tab.tab-sym{flex:none;flex-direction:row;border-bottom:0;border-radius:999px;align-self:center;margin:0 4px 6px;padding:0 12px;height:36px;color:#3b2400;background:linear-gradient(135deg,#f7cf55,#e08a0b)}
+.tab.tab-sym.on{background:linear-gradient(135deg,#1d4fc4,#0b2a6f);color:#fff}
+
+/* صندوق تنسيق النص الموحّد */
+.fmtbox{flex:none;margin:8px 10px 0;border:2px solid #1d4fc4;border-radius:14px;background:linear-gradient(180deg,#f7faff,#e8f0ff);box-shadow:0 3px 12px rgba(29,79,196,.2);overflow:hidden}
+.fmtbox-h{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#0b2a6f,#1d4fc4);color:#fff;padding:5px 10px;font-weight:800;font-size:12.5px}
+.fmtbox-h .ic{width:16px;height:16px}
+.fb-target{flex:1;min-width:0;text-align:end;font-weight:600;font-size:11.5px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmtbox-r{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center;justify-content:center}
+.fmtbox.idle .fmtbox-r{opacity:.55}
+.fb{--c:#1d4fc4;position:relative;overflow:hidden;min-width:50px;height:52px;border:2px solid var(--c);background:#fff;color:var(--c);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 7px;font-weight:900;font-size:19px;line-height:1;transition:transform .08s,background .12s,box-shadow .12s}
+.fb small{font-size:9.5px;font-weight:800;line-height:1;white-space:nowrap}
+.fb .ic{width:20px;height:20px}
+.fb:active{transform:scale(.93)}
+.fb.on{background:var(--c);color:#fff;box-shadow:0 3px 9px color-mix(in srgb,var(--c) 55%,transparent)}
+.fb:disabled{opacity:.4}
+.fb input[type=color]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.fb-b{--c:#1d4fc4;border-radius:12px}
+.fb-i{--c:#0f9d58;border-radius:50%;width:56px;min-width:56px;height:56px;font-style:italic;font-family:Georgia,serif}
+.fb-u{--c:#e8730c;border-radius:999px;padding:0 15px}
+.fb-u b{text-decoration:underline}
+.fb-clr{--c:#d93a3a;border-radius:6px 24px 6px 24px;background:#fff1f1}
+.fb-a{border-bottom:5px solid #000;padding:0 4px 1px;line-height:1}
+.fb-bg{--c:#b58a00;border-radius:24px 6px 24px 6px;background:#fff9d6}
+.fb-sw{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.3);background:#ffff00}
+.fb-sw.none{background:repeating-linear-gradient(45deg,#fff 0 4px,#e3e6ec 4px 8px)}
+.fb-nobg{--c:#6b7488;border-radius:50%;width:56px;min-width:56px;height:56px;border-style:dashed}
+.fb-size{display:inline-flex;align-items:center;height:52px;border:2px solid #8a3fd1;border-radius:999px;background:#f5efff;overflow:hidden}
+.fb-size button{width:42px;height:100%;border:0;background:#8a3fd1;color:#fff;font-size:22px;font-weight:900;line-height:1}
+.fb-size button:disabled{opacity:.35}
+.fb-size span{min-width:38px;text-align:center;font-weight:900;color:#6a3fc4;font-size:15px}
+.fld.tgt .in{border-color:#1d4fc4;box-shadow:0 0 0 3px rgba(29,79,196,.18)}
+
+/* أزرار أعلى الشاشة وأدوات الأسئلة */
+.mic{color:#0f9d58;background:#e3f6ec;border-radius:50%}
+.mic:hover:not(:disabled){background:#cdeedd!important;color:#0b7a44!important}
+.qtools .icon-btn{margin-inline-start:2px}
+.qt-up{color:#1d4fc4;background:#e8efff;border-radius:50%}
+.qt-down{color:#5b3fd1;background:#efeaff;border-radius:50%}
+.qt-copy{color:#0b8f8f;background:#e0f6f6;border-radius:9px}
+.qt-del{color:#d93a3a!important;background:#fdecee;border-radius:9px}
+.lb-paste{color:#0b8f8f;background:#e0f6f6}
+.lb-add{color:#0f9d58;background:#e3f6ec}
+.lb-num{color:#8a3fd1;background:#f2e9fd;margin-inline-end:auto;margin-inline-start:8px}
+.chk-row{display:flex;gap:16px;flex-wrap:wrap}.chk-row .chk{margin:0 0 8px}
+.frame-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.frame-row input[type=color],.wm-grid input[type=color],.fl-grid input[type=color]{width:44px;height:34px;border:2px solid var(--line2);border-radius:9px;padding:0;background:#fff;cursor:pointer}
+.score-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-weight:800;font-size:12.5px;background:#e7eeff;color:#1d4fc4;border:1.5px solid currentColor}
+.score-chip.ok{background:#e3f6ec;color:#12794a}.score-chip.bad{background:#fff1d6;color:#b26a00}
+.score-chip:empty{display:none}
+
+/* أدوات السؤال على الورقة نفسها */
+.qtb{position:absolute;left:6px;bottom:-14px;display:none;gap:3px;z-index:8;direction:ltr}
+.question-block:hover .qtb,.question-block.sel .qtb{display:flex}
+.question-block.sel{outline:2px dashed rgba(29,79,196,.55);outline-offset:2px;border-radius:4px}
+.qb{height:25px;min-width:25px;border:0;border-radius:8px;color:#fff;font-size:11px;font-weight:800;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;line-height:1}
+.qb .ic{width:13px;height:13px;stroke-width:2.6}
+.qb-edit{background:#0b2a6f;border-radius:999px}
+.qb-up{background:#1d4fc4;border-radius:50%;padding:0}
+.qb-down{background:#12935a;border-radius:50%;padding:0}
+.qb-sub{background:#0ea5e9}
+.qb-add{background:#e8730c;border-radius:999px}
+.qb-copy{background:#8a3fd1}
+.qb-del{background:#d93a3a}
+.bw-mode .qtb .qb{background-color:#333!important;color:#fff!important}
+
+/* شكل الأسئلة: بطاقات ملوّنة */
+.q-badge{display:none}
+.qs-boxed .question-block{border:2px solid var(--qc,#1d4fc4);border-radius:12px;padding:15px 12px 11px;background:color-mix(in srgb,var(--qc,#1d4fc4) 4%,#fff)}
+.qs-boxed .question-block:first-child{padding-top:15px}
+.qs-boxed .question-block:last-child{border-bottom:2px solid var(--qc,#1d4fc4);padding-bottom:11px}
+.qs-boxed .pq>*+*{margin-top:22px}
+.qs-boxed .q-badge{display:block;position:absolute;top:-12px;inset-inline-start:14px;background:var(--qc,#1d4fc4);color:#fff;font-weight:800;font-size:13px;line-height:1;padding:5px 13px;border-radius:999px}
+.qs-boxed .q-score{background:color-mix(in srgb,var(--qc,#1d4fc4) 12%,#fff);color:var(--qc,#1d4fc4);border:1.5px solid var(--qc,#1d4fc4);border-radius:999px;padding:0 10px;font-size:13px}
+
+/* شكل الترويسة: بطاقات مرتبة */
+.hdr-cards .ph{gap:8px;align-items:stretch;padding-bottom:0}
+.hdr-cards .ph>div{box-sizing:border-box;width:calc(33.333% - 6px);border:1.5px solid #9db7f0;border-radius:12px;padding:7px 9px;background:#f4f8ff}
+.hdr-cards .ph-center{border-color:#e2b13c;background:#fff8e1}
+.hdr-cards .ph-meta{border-color:#8bd0ac;background:#eefaf3;align-items:center}
+.hdr-cards #paperInfo td:nth-child(odd){color:#fff;border-radius:999px;padding:1px 10px!important}
+.hdr-cards #paperInfo td:nth-child(1){background:#1d4fc4}.hdr-cards #paperInfo td:nth-child(3){background:#e8730c}.hdr-cards #paperInfo td:nth-child(5){background:#8a3fd1}.hdr-cards #paperInfo td:nth-child(7){background:#12935a}.hdr-cards #paperInfo td:nth-child(9){background:#d93a3a}
+
+/* علامة مائية ومعادلات */
+.wm{position:absolute;left:50%;top:50%;white-space:nowrap;font-weight:800;line-height:1;pointer-events:none;z-index:-1}
+.mx{font-family:'Cambria Math','Times New Roman',serif}
+.mx *{unicode-bidi:normal!important}
+.ms{font-size:.72em;line-height:0}
+.mf{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}
+.mn{display:block;border-bottom:1px solid currentColor;padding:0 3px}
+.md{display:block;padding:0 3px}
+.msq{white-space:nowrap}.msqi{border-top:1px solid currentColor;padding:0 2px}
+.sym-grid button.wide{min-width:auto;padding:0 12px;font-size:14px;font-family:inherit}
+
+/* صور وأشكال حرّة */
+.fl{position:absolute;touch-action:none;cursor:move;z-index:5;user-select:none;-webkit-user-select:none;transform-origin:50% 50%}
+.fl img,.fl svg{display:block;width:100%;height:100%;pointer-events:none}
+.fl.sel{outline:1.5px dashed #1d4fc4;outline-offset:2px}
+.fl:not(.sel) .fl-h{display:none}
+.fl-h{position:absolute;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);font-style:normal;color:#fff;font-size:15px;line-height:1;font-weight:900;touch-action:none}
+.fl-rs{right:-13px;bottom:-13px;background:#1d4fc4;cursor:nwse-resize}
+.fl-ro{left:50%;top:-36px;margin-left:-12px;background:#e8730c;cursor:grab}
+.fl-x{right:-13px;top:-13px;background:#d93a3a;cursor:pointer}
+.fl-add{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fl-add .btn{height:46px;padding:0 4px;font-size:12.5px;flex-direction:column;gap:1px;line-height:1.1;color:#fff;border:0}
+.fl-add .b-img{background:#8a3fd1}.fl-add .b-rect{background:#1d4fc4}.fl-add .b-ell{background:#12935a}.fl-add .b-line{background:#e8730c}.fl-add .b-arrow{background:#d93a3a}.fl-add .b-tri{background:#0b8f8f}
+.fl-add .btn span{font-size:19px;line-height:1}
+.fl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;align-items:end}
+.fl-panel{margin-top:12px;padding:10px;border:2px solid #cfe9db;border-radius:12px;background:#f3fbf7}
+.fl-grid label{font-size:12px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.wm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;align-items:end}
+.wm-grid .rng{margin:0}
+.score-card .grid2{margin-top:6px}
+.score-card .hint{line-height:1.7}
+a.opt{text-decoration:none;color:inherit}
+.opt.x-share .oi{background:#e3f6ec;color:#12935a}.opt.x-img .oi{background:#f2e9fd;color:#8a3fd1}.opt.x-wa .oi{background:#dcf8c6;color:#128c7e}.opt.x-tg .oi{background:#d9eefb;color:#229ed9}
+
 /* ============ الطباعة ============ */
+@media(max-width:480px){.lbl-short{display:none!important}}
 @page{size:A4 portrait;margin:0}
 @media print{
   html,body{width:210mm!important;height:auto!important;max-height:none!important;background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
@@ -303,8 +417,11 @@ select.in{padding-block:0;height:40px}
   .scaler{position:static!important;width:210mm!important;height:auto!important;margin:0!important}
   .a4-page{position:relative!important;top:0!important;left:0!important;transform:none!important;width:210mm!important;height:296mm!important;min-height:0!important;max-height:296mm!important;box-shadow:none!important;margin:0!important;padding:12mm 14mm!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .scaler>.a4-page:last-child{break-after:auto!important;page-break-after:auto!important}
+  .fl.sel,.question-block.sel{outline:none!important}
+  .question-block{cursor:auto}
 }
 </style>
+<style id="frameCss"></style>
 </head>
 <body>
 
@@ -335,6 +452,11 @@ select.in{padding-block:0;height:40px}
 <symbol id="i-a-r" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M6 18h14"/></symbol>
 <symbol id="i-a-c" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5 18h14"/></symbol>
 <symbol id="i-a-l" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.3-.9-.3-1.4 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v10h14V10M9 20v-6h6v6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24"><path d="M3 21h18M6 17l9-9 3 3-9 9H6z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
 </defs></svg>
 
 <div class="app" id="app" data-pane="edit">
@@ -347,28 +469,52 @@ select.in{padding-block:0;height:40px}
     <div class="top-actions">
       <span class="save-state" id="saveState"></span>
       <button type="button" class="btn btn-line" id="installBtn" hidden onclick="installApp()"><svg class="ic"><use href="#i-download"/></svg><span>تثبيت</span></button>
-      <button type="button" class="btn btn-line" onclick="exportToWord()"><svg class="ic"><use href="#i-word"/></svg><span>Word</span></button>
-      <button type="button" class="btn btn-gold" onclick="exportToPDF()"><svg class="ic"><use href="#i-print"/></svg><span class="lbl-long">PDF / طباعة</span><span class="lbl-short">طباعة</span></button>
+      <button type="button" class="btn btn-word" title="تصدير ملف Word" aria-label="تصدير Word" onclick="exportToWord()"><svg class="ic"><use href="#i-word"/></svg><span class="lbl-long">Word</span></button>
+      <button type="button" class="btn btn-img" title="حفظ الورقة كصورة PNG" aria-label="حفظ كصورة" onclick="exportToImage()"><svg class="ic"><use href="#i-image"/></svg><span class="lbl-long">صورة</span></button>
+      <button type="button" class="btn btn-share" title="مشاركة عبر واتساب / تيليجرام" aria-label="مشاركة" onclick="shareExam()"><svg class="ic"><use href="#i-share"/></svg><span class="lbl-long">مشاركة</span></button>
+      <button type="button" class="btn btn-gold" title="PDF / طباعة" aria-label="PDF أو طباعة" onclick="exportToPDF()"><svg class="ic"><use href="#i-print"/></svg><span class="lbl-long">PDF / طباعة</span><span class="lbl-short">طباعة</span></button>
     </div>
   </header>
 
   <!-- ============ التحرير ============ -->
   <section class="editor no-print" id="editor" aria-label="تحرير الورقة">
     <nav class="tabs" role="tablist">
-      <button type="button" class="tab on" role="tab" data-tab="header" onclick="showTab('header')">المدرسة</button>
-      <button type="button" class="tab" role="tab" data-tab="questions" onclick="showTab('questions')">الأسئلة <span class="badge" id="qCount">0</span></button>
-      <button type="button" class="tab" role="tab" data-tab="footer" onclick="showTab('footer')">التذييل</button>
-      <button type="button" class="tab" role="tab" data-tab="page" onclick="showTab('page')">الصفحة</button>
-      <button type="button" class="tab tab-sym" id="symBtn" onclick="toggleSym()" title="رموز رياضية وعلمية: √ ≤ π ² H₂O" aria-label="رموز رياضية وعلمية"><b>Ω</b><span>رموز</span></button>
+      <button type="button" class="tab on" role="tab" data-tab="header" onclick="showTab('header')"><svg class="ic"><use href="#i-school"/></svg><span>المدرسة</span></button>
+      <button type="button" class="tab" role="tab" data-tab="questions" onclick="showTab('questions')"><svg class="ic"><use href="#i-list"/></svg><span>الأسئلة <span class="badge" id="qCount">0</span></span></button>
+      <button type="button" class="tab" role="tab" data-tab="footer" onclick="showTab('footer')"><svg class="ic"><use href="#i-sign"/></svg><span>التذييل</span></button>
+      <button type="button" class="tab" role="tab" data-tab="page" onclick="showTab('page')"><svg class="ic"><use href="#i-palette"/></svg><span>التصميم</span></button>
+      <button type="button" class="tab tab-sym" id="symBtn" onclick="toggleSym()" title="رموز ومعادلات: √ ≤ π ² H₂O كسور" aria-label="رموز ومعادلات"><b>Ω</b><span>رموز</span></button>
     </nav>
     <div class="symbar" id="symBar" hidden></div>
+    <div class="fmtbox idle" id="fmtBox" role="toolbar" aria-label="تنسيق النص">
+      <div class="fmtbox-h"><svg class="ic"><use href="#i-type"/></svg><span>تنسيق النص</span><span class="fb-target" id="fmtTarget">اضغط داخل أي نص لتنسيقه</span></div>
+      <div class="fmtbox-r">
+        <button type="button" class="fb fb-b" id="fb-bold" title="غامق" onpointerdown="event.preventDefault()" onclick="fmtToggle('bold')"><b>B</b><small>غامق</small></button>
+        <button type="button" class="fb fb-i" id="fb-italic" title="مائل" onpointerdown="event.preventDefault()" onclick="fmtToggle('italic')"><span>I</span><small>مائل</small></button>
+        <button type="button" class="fb fb-u" id="fb-underline" title="تحته خط" onpointerdown="event.preventDefault()" onclick="fmtToggle('underline')"><b>U</b><small>خط</small></button>
+        <label class="fb fb-clr" title="لون الخط"><span class="fb-a" id="fbA">A</span><small>لون الخط</small><input type="color" id="fbColor" value="#000000" oninput="fmtColor(this.value)" aria-label="لون الخط"></label>
+        <label class="fb fb-bg" title="لون التمييز (خلفية النص)"><span class="fb-sw none" id="fbSw"></span><small>تمييز</small><input type="color" id="fbBgColor" value="#ffff00" oninput="fmtBg(this.value)" aria-label="لون التمييز"></label>
+        <button type="button" class="fb fb-nobg" title="إزالة التمييز" onpointerdown="event.preventDefault()" onclick="fmtNoBg()"><svg class="ic"><use href="#i-ban"/></svg><small>بلا تمييز</small></button>
+        <div class="fb-size" title="حجم الخط"><button type="button" onpointerdown="event.preventDefault()" onclick="fmtSize(-1)" aria-label="تصغير الخط">−</button><span id="fbSize">—</span><button type="button" onpointerdown="event.preventDefault()" onclick="fmtSize(1)" aria-label="تكبير الخط">+</button></div>
+      </div>
+    </div>
     <div class="tab-body" id="tabBody">
 
       <div class="tabpane" id="pane-header"><div id="headerFieldsContainer"></div></div>
 
       <div class="tabpane" id="pane-questions" hidden>
+        <section class="card cc-orange score-card">
+          <h3 class="card-t">مجموع الدرجات</h3>
+          <span class="score-chip" id="scStatus"></span>
+          <div class="grid2">
+            <div><span class="lab-s">الدرجة الكلية المطلوبة</span><input class="in" type="number" min="0" step="any" id="scTarget" placeholder="مثال: 100" oninput="setScoring('target',this.value)"></div>
+            <div><span class="lab-s">يُجاب عن (عدد الأسئلة)</span><input class="in" type="number" min="0" step="1" id="scPick" placeholder="كل الأسئلة" oninput="setScoring('pick',this.value)"></div>
+          </div>
+          <p class="hint" id="scList"></p>
+          <button type="button" class="btn btn-primary sm" onclick="scoreToInfo()">اكتب الدرجة في خانة «الدرجة» بالورقة</button>
+        </section>
         <div class="qbar">
-          <h3>أسئلة الامتحان</h3>
+          <h3>أسئلة الامتحان</h3><button type="button" class="link-btn lb-num" onclick="renumberQuestions()" title="إعادة ترقيم الأسئلة بالتسلسل">↻ ترقيم</button>
           <button type="button" class="btn btn-primary sm" onclick="addQuestion()"><svg class="ic"><use href="#i-plus"/></svg>سؤال جديد</button>
         </div>
         <div id="questionsList"></div>
@@ -390,7 +536,48 @@ select.in{padding-block:0;height:40px}
       </div>
 
       <div class="tabpane" id="pane-page" hidden>
-        <section class="card">
+        <section class="card cc-purple">
+          <h3 class="card-t">شكل الورقة</h3>
+          <span class="lab-s">الخط</span>
+          <select class="in" id="fontSel" onchange="setFont(this.value)" aria-label="خط الورقة"></select>
+          <span class="lab-s" style="margin-top:12px">شكل الأسئلة</span>
+          <div class="seg" id="qStyleSeg"><button type="button" data-v="classic" onclick="setQStyle('classic')">كلاسيكي</button><button type="button" data-v="boxed" onclick="setQStyle('boxed')">بطاقات ملوّنة</button></div>
+          <span class="lab-s" style="margin-top:12px">شكل الترويسة</span>
+          <div class="seg" id="hdrStyleSeg"><button type="button" data-v="classic" onclick="setHdrStyle('classic')">كلاسيكية</button><button type="button" data-v="cards" onclick="setHdrStyle('cards')">بطاقات مرتبة</button></div>
+          <p class="hint">يُحمَّل الخط من الإنترنت أول مرة ثم يُحفظ للعمل دون اتصال. في Word يظهر الخط إن كان مثبتاً على جهازك.</p>
+        </section>
+        <section class="card cc-orange">
+          <h3 class="card-t">إطار الصفحة (17 إطاراً)</h3>
+          <div class="bgrid" id="borderGrid"></div>
+          <input type="hidden" id="pageBorderSelect" value="page-border-pdf-exact">
+          <div class="frame-row"><label class="lab-s" style="margin:0" for="frameColor">لون الإطار</label><input type="color" id="frameColor" value="#000000" oninput="setFrameColor(this.value)"></div>
+          <p class="hint">في ملف Word تتحول الإطارات المزخرفة إلى إطار مزدوج بسيط بنفس اللون.</p>
+        </section>
+        <section class="card cc-teal">
+          <h3 class="card-t">علامة مائية</h3>
+          <label class="chk" style="margin:0"><input type="checkbox" id="wmOn" onchange="setWm('on',this.checked)"> إظهار علامة مائية خلف النص</label>
+          <input class="in" type="text" id="wmText" maxlength="40" style="margin-top:10px" placeholder="نص العلامة، مثل: نموذج أ" oninput="setWm('text',this.value)">
+          <div class="wm-grid">
+            <div><span class="lab-s">الحجم</span><div class="rng"><input type="range" id="wmSize" min="30" max="200" step="2" oninput="setWm('size',this.value)"></div></div>
+            <div><span class="lab-s">الشفافية</span><div class="rng"><input type="range" id="wmOp" min="3" max="50" step="1" oninput="setWm('op',this.value)"></div></div>
+            <div><span class="lab-s">الميلان</span><div class="rng"><input type="range" id="wmRot" min="-90" max="90" step="5" oninput="setWm('rot',this.value)"></div></div>
+            <div><span class="lab-s">اللون</span><input type="color" id="wmColor" value="#777777" oninput="setWm('color',this.value)"></div>
+          </div>
+        </section>
+        <section class="card cc-green">
+          <h3 class="card-t">صور وأشكال حرّة على الورقة</h3>
+          <div class="fl-add">
+            <label class="btn b-img"><span>🖼</span>صورة<input type="file" accept="image/*" hidden onchange="addFloatImage(event)"></label>
+            <button type="button" class="btn b-rect" onclick="addShape('rect')"><span>▭</span>مستطيل</button>
+            <button type="button" class="btn b-ell" onclick="addShape('ellipse')"><span>◯</span>دائرة</button>
+            <button type="button" class="btn b-line" onclick="addShape('line')"><span>╱</span>خط</button>
+            <button type="button" class="btn b-arrow" onclick="addShape('arrow')"><span>➜</span>سهم</button>
+            <button type="button" class="btn b-tri" onclick="addShape('tri')"><span>△</span>مثلث</button>
+          </div>
+          <div id="flPanel"></div>
+          <p class="hint">اسحب العنصر على الورقة لتحريكه، والمقبض الأزرق ◢ للتكبير، والبرتقالي ● للتدوير، والأحمر × للحذف. تظهر هذه العناصر في PDF والصورة (وليس Word).</p>
+        </section>
+        <section class="card cc-blue">
           <h3 class="card-t">قالب اللغة</h3>
           <div class="seg" id="langSeg">
             <button type="button" data-lang="ar-IQ" onclick="switchLang('ar-IQ')">عربي</button>
@@ -398,7 +585,7 @@ select.in{padding-block:0;height:40px}
           </div>
           <p class="hint">يضع النصوص العلوية والسفلية الجاهزة للغة المختارة، ولا يغيّر الأسئلة.</p>
         </section>
-        <section class="card">
+        <section class="card cc-teal">
           <h3 class="card-t">صيغة التعليمات</h3>
           <div class="seg" id="genderSeg">
             <button type="button" data-g="f" onclick="setGender('f')">مؤنث (اكتبي)</button>
@@ -406,24 +593,12 @@ select.in{padding-block:0;height:40px}
           </div>
           <p class="hint">تُستعمل في عناوين الأسئلة الجاهزة عند إضافتها.</p>
         </section>
-        <section class="card">
+        <section class="card cc-blue">
           <h3 class="card-t">الصفحات</h3>
           <label class="chk" style="margin:0"><input type="checkbox" id="pgNumChk" checked onchange="setPageNums(this.checked)"> ترقيم الصفحات (يظهر عند وجود أكثر من صفحة)</label>
           <p class="hint">إذا زادت الأسئلة عن صفحة واحدة تنتقل تلقائياً إلى صفحة جديدة، ويبقى التوقيع في آخر صفحة.</p>
         </section>
-        <section class="card">
-          <h3 class="card-t">إطار الصفحة</h3>
-          <div class="bgrid" id="borderGrid">
-            <button type="button" class="bopt" data-b="page-border-pdf-exact" onclick="setBorder('page-border-pdf-exact')"><span class="bpv page-border-pdf-exact"></span>الأصلي</button>
-            <button type="button" class="bopt" data-b="page-border-simple" onclick="setBorder('page-border-simple')"><span class="bpv page-border-simple"></span>بسيط</button>
-            <button type="button" class="bopt" data-b="page-border-double" onclick="setBorder('page-border-double')"><span class="bpv page-border-double"></span>مزدوج</button>
-            <button type="button" class="bopt" data-b="page-border-dashed" onclick="setBorder('page-border-dashed')"><span class="bpv page-border-dashed"></span>متقطع</button>
-            <button type="button" class="bopt" data-b="page-border-ornate" onclick="setBorder('page-border-ornate')"><span class="bpv page-border-ornate"></span>مزخرف</button>
-            <button type="button" class="bopt" data-b="page-border-none" onclick="setBorder('page-border-none')"><span class="bpv page-border-none" style="outline:1px dashed #cdd5e5"></span>بلا إطار</button>
-          </div>
-          <input type="hidden" id="pageBorderSelect" value="page-border-pdf-exact">
-        </section>
-        <section class="card">
+        <section class="card cc-red">
           <h3 class="card-t">البيانات</h3>
           <button type="button" class="btn btn-danger" onclick="resetAll()"><svg class="ic"><use href="#i-reset"/></svg>إعادة النموذج الأصلي</button>
           <p class="hint">كل تعديلاتك تُحفظ تلقائياً على هذا الجهاز. هذا الزر يمسحها ويعيد النموذج الأول.</p>
@@ -446,6 +621,7 @@ select.in{padding-block:0;height:40px}
       <div class="meter" id="meter" data-s="ok" title="مقدار امتلاء صفحة A4">
         <span class="meter-bar"><i id="meterFill"></i></span><span id="meterTxt">—</span>
       </div>
+      <span class="score-chip" id="scoreChip" title="مجموع درجات الأسئلة"></span>
       <div class="zoom" aria-label="التكبير">
         <button type="button" class="icon-btn" onclick="zoomBy(-0.1)" title="تصغير"><svg class="ic"><use href="#i-zout"/></svg></button>
         <span id="zoomTxt">100%</span>
@@ -511,13 +687,27 @@ select.in{padding-block:0;height:40px}
     <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn btn-primary" style="flex:1" onclick="applyBulk()">إضافة</button><button type="button" class="btn" onclick="closeBulk()">إلغاء</button></div>
   </div>
 </div>
+<div class="sheet-bg no-print" id="shareSheet" hidden onclick="if(event.target===this)closeShare()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="مشاركة الورقة">
+    <div class="sheet-h"><h3>مشاركة الورقة</h3><button type="button" class="icon-btn" onclick="closeShare()" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="hint" style="margin:0 4px 10px">جهّزتُ الورقة كصورة. اختر طريقة الإرسال:</p>
+    <button type="button" class="opt x-share" id="shNative" onclick="doNativeShare()"><span class="oi"><svg class="ic"><use href="#i-share"/></svg></span><span><b>مشاركة الصورة</b><small>اختر واتساب أو تيليجرام من قائمة جهازك</small></span></button>
+    <button type="button" class="opt x-img" onclick="saveShared()"><span class="oi"><svg class="ic"><use href="#i-download"/></svg></span><span><b>حفظ الصورة في جهازي</b><small>ثم أرفقها يدوياً في أي تطبيق</small></span></button>
+    <a class="opt x-wa" id="shWa" target="_blank" rel="noopener"><span class="oi">W</span><span><b>فتح واتساب</b><small>يرسل رسالة نصية فقط</small></span></a>
+    <a class="opt x-tg" id="shTg" target="_blank" rel="noopener"><span class="oi">T</span><span><b>فتح تيليجرام</b><small>يرسل رسالة نصية فقط</small></span></a>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 var $ = function (id) { return document.getElementById(id); };
 var KEY = 'questionDesigner.v1';
 var isColor = true, currentLang = 'ar-IQ';
-var ui = { pass: {}, tab: 'header', openQ: null, fmt: {}, zoom: 'fit', scale: 1, pct: 0 };
+var ui = { pass: {}, tab: 'header', openQ: null, zoom: 'fit', scale: 1, pct: 0, selFl: null, addAfter: null };
+var settings = { font: '', qStyle: 'classic', hdrStyle: 'classic', frameColor: '#000000', wm: { on: false, text: 'مسوّدة', size: 90, op: 12, color: '#777777', rot: -30 }, scoring: { target: 0, pick: 0 } };
+var floaters = [], fmtT = null, __wordMode = false;
+function clampN(v, a, b, d) { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; }
+function uid() { return String(Date.now()) + Math.floor(Math.random() * 1000); }
 
 var headerFields = {
             School: { label: "اسم المدرسة / الجهة:", text: "أعدادية المعرفة للبنات", size: "16px", bold: true, italic: false, underline: false, color: "#000000", bgColor: "transparent" },
@@ -565,7 +755,7 @@ function escapeHtml(str) {
 /* يمنع انعكاس رموز مثل ≤ ≥ ∈ √ داخل النص العربي: تُعزل المعادلة في اتجاه LTR ثابت */
 var MR = '[A-Za-z0-9.,()=+\\-*\\/×÷±π√∛²³ⁿ°<>≤≥≠≈∈∋∪∩∑∫→⇒⇔∠△⊥∥½⅓¼¾₀-₉⁺⁻⇌↑↓ΔµΩαβγθλ‰′″: ]';
 var MATH_RUN = new RegExp(MR + '*[≤≥<>∈∋∪∩∑∫√∛→⇒⇔∠⊥∥⇌△]' + MR + '*', 'g');
-function escT(str) {
+function escT0(str) {
   if (str === undefined || str === null) return '';
   var t = String(str), out = '', last = 0, m;
   MATH_RUN.lastIndex = 0;
@@ -582,11 +772,61 @@ var toastTimer;
 function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800); }
 function ic(name) { return '<svg class="ic"><use href="#i-' + name + '"/></svg>'; }
 
+/* ---------- المعادلات: اكتبها بين $ $ مثل $\frac{1}{2}mv^{2}$ أو $H_{2}O$ ---------- */
+var MSYM = { pi: 'π', alpha: 'α', beta: 'β', gamma: 'γ', theta: 'θ', lambda: 'λ', mu: 'µ', Delta: 'Δ', Omega: 'Ω', times: '×', div: '÷', pm: '±', leq: '≤', geq: '≥', neq: '≠', approx: '≈', infty: '∞', rightarrow: '→', to: '→', Rightarrow: '⇒', leftrightarrow: '⇌', degree: '°', sum: '∑', int: '∫', cdot: '·' };
+function mathHTML(src) {
+  var i = 0, W = __wordMode;
+  function seq() { var o = ''; while (i < src.length && src.charAt(i) !== '}') o += item(); return o; }
+  function group() {
+    if (src.charAt(i) === '{') { i++; var r = seq(); if (src.charAt(i) === '}') i++; return r; }
+    return atom();
+  }
+  function atom() {
+    var c = src.charAt(i);
+    if (c === '{') return group();
+    if (c === '\\') {
+      var m = /^\\([A-Za-z]+)/.exec(src.slice(i));
+      if (m) {
+        i += m[0].length; var cmd = m[1];
+        if (cmd === 'frac') { var a = group(), b = group(); return W ? '<sup>' + a + '</sup>&#8260;<sub>' + b + '</sub>' : '<span class="mf"><span class="mn">' + a + '</span><span class="md">' + b + '</span></span>'; }
+        if (cmd === 'sqrt') { var x = group(); return W ? '&#8730;(' + x + ')' : '<span class="msq">&#8730;<span class="msqi">' + x + '</span></span>'; }
+        return MSYM[cmd] || escapeHtml('\\' + cmd);
+      }
+      i++; var nx = src.charAt(i); i++; return escapeHtml(nx);
+    }
+    i++; return escapeHtml(c);
+  }
+  function item() {
+    var b = atom();
+    while (i < src.length && (src.charAt(i) === '^' || src.charAt(i) === '_')) {
+      var t = src.charAt(i) === '^' ? 'sup' : 'sub'; i++;
+      b += '<' + t + ' class="ms">' + group() + '</' + t + '>';
+    }
+    return b;
+  }
+  var out = '';
+  while (i < src.length) { if (src.charAt(i) === '}') { i++; continue; } out += item(); }
+  return out;
+}
+function mathBox(src) {
+  var inner = mathHTML(src);
+  return __wordMode ? '<span dir="ltr" style="font-family:\'Cambria Math\',\'Times New Roman\',serif">' + inner + '</span>'
+    : '<bdi dir="ltr" class="mx" style="unicode-bidi:isolate;direction:ltr;">' + inner + '</bdi>';
+}
+function escT(str) {
+  if (str === undefined || str === null) return '';
+  var t = String(str);
+  if (t.indexOf('$') < 0) return escT0(t);
+  var out = '', last = 0, m, re = /\$([^$\n]+)\$/g;
+  while ((m = re.exec(t)) !== null) { out += escT0(t.slice(last, m.index)) + mathBox(m[1]); last = m.index + m[0].length; }
+  return out + escT0(t.slice(last));
+}
+
 /* ---------- مراجع الحقول: h=ترويسة، q=عنوان سؤال، n=ملاحظة السؤال، s=فرع ---------- */
 var KM = {
   h: { text: 'text', size: 'size', bold: 'bold', italic: 'italic', underline: 'underline', color: 'color', bg: 'bgColor' },
   q: { text: 'title', size: 'fontSize', bold: 'bold', italic: 'italic', underline: 'underline', color: 'color', bg: 'bgColor' },
-  n: { text: 'note', size: null, bold: 'noteBold', italic: 'noteItalic', underline: 'noteUnderline', color: 'noteColor', bg: 'noteBgColor' },
+  n: { text: 'note', size: 'noteSize', bold: 'noteBold', italic: 'noteItalic', underline: 'noteUnderline', color: 'noteColor', bg: 'noteBgColor' },
   s: { text: 'text', size: 'fontSize', bold: 'bold', italic: 'italic', underline: 'underline', color: 'color', bg: 'bgColor' }
 };
 function findQ(id) { for (var i = 0; i < questions.length; i++) if (String(questions[i].id) === String(id)) return questions[i]; return null; }
@@ -597,7 +837,7 @@ function R(t) {
   else o = findQ(p[1]);
   return o ? { o: o, K: KM[k], kind: k } : null;
 }
-function qDefaults() { return { id: 0, title: '', score: '', fontSize: '17px', bold: true, italic: false, underline: false, color: '#000000', bgColor: '#ffff00', note: '', noteBold: true, noteItalic: false, noteUnderline: false, noteColor: '#000000', noteBgColor: 'transparent', imgUrl: '', imgWidth: '150', imgHeight: 'auto', imgAlign: 'center', imgPos: 'afterNote', subItems: [], kind: 'list', passage: '', poem: false, optLayout: 'row', tfMode: 'bracket', tfFix: false, matchMode: 'bracket', ans: { mode: 'none', n: 3, each: false }, table: { rows: 3, cols: 3, head: true, cells: [] } }; }
+function qDefaults() { return { id: 0, title: '', score: '', fontSize: '17px', bold: true, italic: false, underline: false, color: '#000000', bgColor: '#ffff00', note: '', noteBold: true, noteItalic: false, noteUnderline: false, noteColor: '#000000', noteBgColor: 'transparent', noteSize: '14px', quran: false, ref: '', imgUrl: '', imgWidth: '150', imgHeight: 'auto', imgAlign: 'center', imgPos: 'afterNote', subItems: [], kind: 'list', passage: '', poem: false, optLayout: 'row', tfMode: 'bracket', tfFix: false, matchMode: 'bracket', ans: { mode: 'none', n: 3, each: false }, table: { rows: 3, cols: 3, head: true, cells: [] } }; }
 function subDefaults() { return { text: '', score: '', fontSize: '15px', bold: true, italic: false, underline: false, color: '#000000', bgColor: 'transparent', opts: ['', '', '', ''], text2: '' }; }
 
 /* ---------- بناء حقل نص قابل للتنسيق ---------- */
@@ -609,37 +849,18 @@ var HL = [
 ];
 var FL = [{ t: 'التذييل والتوقيع', rows: [['Teacher'], ['FooterLabel', 'FooterName']] }];
 var UL = { School: 'اسم المدرسة / الجهة', ExamType: 'عنوان الامتحان', YearLabel: 'عنوان السطر', Year: 'القيمة', GradeLabel: 'عنوان الصف', Grade: 'الصف', SubjectLabel: 'عنوان المادة', Subject: 'المادة', Note: 'نص الملاحظة', Teacher: 'عبارة التمنيات (وسط التذييل)', FooterLabel: 'السطر الأول (يسار)', FooterName: 'السطر الثاني' };
-var HSIZES = [11, 12, 13, 14, 15, 16, 18, 20, 22];
-var QSIZES = [14, 15, 16, 17, 18, 20, 22, 24];
-var SSIZES = [12, 13, 14, 15, 15.5, 16, 18, 20];
 
+function lookCss(o, K) { return 'font-weight:' + (o[K.bold] ? '800' : '500') + ';font-style:' + (o[K.italic] ? 'italic' : 'normal') + ';text-decoration:' + (o[K.underline] ? 'underline' : 'none') + ';'; }
 function fieldHTML(t, label, opt) {
   opt = opt || {};
   var r = R(t); if (!r) return '';
   var o = r.o, K = r.K, val = o[K.text] || '';
-  var bg = o[K.bg], hasBg = !!bg && bg !== 'transparent', bgv = hasBg ? bg : '#ffff00';
-  var sizeHTML = '';
-  if (K.size && opt.sizes) {
-    var list = opt.sizes.slice(), cur = parseFloat(o[K.size]);
-    if (cur && list.indexOf(cur) < 0) { list.push(cur); list.sort(function (a, b) { return a - b; }); }
-    sizeHTML = '<select class="sel-size" aria-label="حجم الخط" onchange="setSize(this,\'' + t + '\')">' +
-      list.map(function (s) { return '<option value="' + s + 'px"' + (s === cur ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>';
-  }
   var score = opt.score ? '<input class="in score" type="text" placeholder="الدرجة" aria-label="الدرجة" value="' + escapeHtml(o.score || '') + '" oninput="onScore(this,\'' + t + '\')">' : '';
-  return '<div class="fld' + (ui.fmt[t] ? ' fmt-open' : '') + '" data-t="' + t + '">' +
+  return '<div class="fld' + (fmtT === t ? ' tgt' : '') + '" data-t="' + t + '">' +
     '<div class="fld-head"><label class="fld-label">' + label + '</label><div class="fld-tools">' + (opt.extra || '') +
     '<button type="button" class="icon-btn mic" title="إملاء صوتي" aria-label="إملاء صوتي" onclick="dictate(this,\'' + t + '\')">' + ic('mic') + '</button>' +
     '</div></div>' +
-    '<div class="fld-row"><textarea class="in grow" rows="1" data-t="' + t + '"' + (opt.multi ? ' data-multi="1"' : '') + ' oninput="onTxt(this,\'' + t + '\')" onkeydown="onKey(event,this,\'' + t + '\')">' + escapeHtml(val) + '</textarea>' + score + '</div>' +
-    '<div class="fmt"><span class="fmt-lab">تنسيق:</span>' +
-      '<button type="button" class="tb b' + (o[K.bold] ? ' active' : '') + '" title="غامق" aria-label="غامق" onclick="toggleSt(this,\'' + t + '\',\'bold\')">B</button>' +
-      '<button type="button" class="tb i' + (o[K.italic] ? ' active' : '') + '" title="مائل" aria-label="مائل" onclick="toggleSt(this,\'' + t + '\',\'italic\')">I</button>' +
-      '<button type="button" class="tb u' + (o[K.underline] ? ' active' : '') + '" title="تحته خط" aria-label="تحته خط" onclick="toggleSt(this,\'' + t + '\',\'underline\')">U</button>' +
-      '<label class="clr clr-txt" title="لون الخط"><span class="clr-a" style="color:' + escapeHtml(o[K.color] || '#000000') + '">A</span><input type="color" value="' + escapeHtml(o[K.color] || '#000000') + '" oninput="setClr(this,\'' + t + '\',\'color\')"></label>' +
-      '<label class="clr clr-bg' + (hasBg ? '' : ' none') + '" title="لون الخلفية (تمييز)"><span class="clr-sw" style="background:' + escapeHtml(bgv) + '"></span><input type="color" value="' + escapeHtml(bgv) + '" oninput="setClr(this,\'' + t + '\',\'bg\')"></label>' +
-      '<button type="button" class="tb nobg" title="بلا تمييز" aria-label="بلا خلفية" onclick="clearBg(this,\'' + t + '\')">' + ic('ban') + '</button>' +
-      sizeHTML +
-    '</div></div>';
+    '<div class="fld-row"><textarea class="in grow" rows="1" data-t="' + t + '"' + (opt.multi ? ' data-multi="1"' : '') + ' style="' + lookCss(o, K) + '" oninput="onTxt(this,\'' + t + '\')" onkeydown="onKey(event,this,\'' + t + '\')">' + escapeHtml(val) + '</textarea>' + score + '</div></div>';
 }
 
 /* ---------- معالجات الحقول ---------- */
@@ -659,16 +880,45 @@ function onKey(e, el, t) {
     if (t.charAt(0) === 's') { var p = t.split(':'); addSubItem(p[1], +p[2] + 1, true); }
   }
 }
-function toggleFmt(btn, t) { ui.fmt[t] = !ui.fmt[t]; btn.closest('.fld').classList.toggle('fmt-open', !!ui.fmt[t]); }
-function toggleSt(btn, t, prop) { var r = R(t); if (!r) return; r.o[r.K[prop]] = !r.o[r.K[prop]]; btn.classList.toggle('active', !!r.o[r.K[prop]]); refreshPaper(t); }
-function setSize(sel, t) { var r = R(t); if (!r) return; r.o[r.K.size] = sel.value; refreshPaper(t); }
-function setClr(inp, t, prop) {
-  var r = R(t); if (!r) return; r.o[r.K[prop]] = inp.value;
-  if (prop === 'color') inp.previousElementSibling.style.color = inp.value;
-  else { var lab = inp.parentNode; lab.classList.remove('none'); lab.querySelector('.clr-sw').style.background = inp.value; }
-  refreshPaper(t);
+/* ---------- صندوق تنسيق النص الموحّد: يطبّق على الحقل الذي ضغطت داخله ---------- */
+var SIZE_STEPS = [10, 11, 12, 13, 14, 15, 15.5, 16, 17, 18, 20, 22, 24, 26, 28, 32];
+function fmtR() { var r = fmtT ? R(fmtT) : null; if (!r) { toast('اضغط أولاً داخل النص الذي تريد تنسيقه'); return null; } return r; }
+function fmtName(t) {
+  var p = t.split(':'), k = p[0]; if (k === 'h') return UL[p[1]] || p[1];
+  var qn = 'السؤال ' + (questions.indexOf(findQ(p[1])) + 1);
+  return k === 'q' ? 'عنوان ' + qn : k === 'n' ? 'توضيح ' + qn : 'فرع ' + ((+p[2]) + 1) + ' من ' + qn;
 }
-function clearBg(btn, t) { var r = R(t); if (!r) return; r.o[r.K.bg] = 'transparent'; var lab = btn.parentNode.querySelector('.clr-bg'); if (lab) lab.classList.add('none'); refreshPaper(t); }
+function refreshFmtBox() {
+  var r = fmtT ? R(fmtT) : null; if (fmtT && !r) fmtT = null;
+  var box = $('fmtBox'); if (!box) return;
+  box.classList.toggle('idle', !r);
+  $('fmtTarget').textContent = r ? '← ' + fmtName(fmtT) : 'اضغط داخل أي نص لتنسيقه';
+  ['bold', 'italic', 'underline'].forEach(function (p) { $('fb-' + p).classList.toggle('on', !!(r && r.o[r.K[p]])); });
+  var col = r ? (r.o[r.K.color] || '#000000') : '#000000', bg = r ? r.o[r.K.bg] : 'transparent', hasBg = !!bg && bg !== 'transparent';
+  $('fbA').style.borderBottomColor = col; if (HEX.test(col)) $('fbColor').value = col;
+  $('fbSw').style.background = hasBg ? bg : ''; $('fbSw').classList.toggle('none', !hasBg); if (hasBg && HEX.test(bg)) $('fbBgColor').value = bg;
+  var sz = r && r.K.size ? (parseFloat(r.o[r.K.size]) || 15) : 0; $('fbSize').textContent = sz || '—';
+  box.querySelectorAll('.fb-size button').forEach(function (b) { b.disabled = !(r && r.K.size); });
+  document.querySelectorAll('.fld.tgt').forEach(function (f) { f.classList.remove('tgt'); });
+  if (r) { var f = document.querySelector('.fld[data-t="' + fmtT + '"]'); if (f) f.classList.add('tgt'); }
+}
+function afterFmt() {
+  var r = R(fmtT); if (!r) return;
+  var ta = document.querySelector('textarea[data-t="' + fmtT + '"]');
+  if (ta) { ta.style.fontWeight = r.o[r.K.bold] ? '800' : '500'; ta.style.fontStyle = r.o[r.K.italic] ? 'italic' : 'normal'; ta.style.textDecoration = r.o[r.K.underline] ? 'underline' : 'none'; }
+  refreshFmtBox(); refreshPaper(fmtT);
+}
+function fmtToggle(p) { var r = fmtR(); if (!r) return; r.o[r.K[p]] = !r.o[r.K[p]]; afterFmt(); }
+function fmtColor(v) { var r = fmtR(); if (!r) return; r.o[r.K.color] = v; afterFmt(); }
+function fmtBg(v) { var r = fmtR(); if (!r) return; r.o[r.K.bg] = v; afterFmt(); }
+function fmtNoBg() { var r = fmtR(); if (!r) return; r.o[r.K.bg] = 'transparent'; afterFmt(); }
+function fmtSize(d) {
+  var r = fmtR(); if (!r) return; if (!r.K.size) { toast('هذا الحقل بلا حجم خط مستقل'); return; }
+  var cur = parseFloat(r.o[r.K.size]) || 15, nx = cur, i;
+  if (d > 0) { for (i = 0; i < SIZE_STEPS.length; i++) if (SIZE_STEPS[i] > cur) { nx = SIZE_STEPS[i]; break; } if (nx === cur) nx = Math.min(40, cur + 2); }
+  else { for (i = SIZE_STEPS.length - 1; i >= 0; i--) if (SIZE_STEPS[i] < cur) { nx = SIZE_STEPS[i]; break; } if (nx === cur) nx = Math.max(8, cur - 1); }
+  r.o[r.K.size] = nx + 'px'; afterFmt();
+}
 
 /* ---------- الإملاء الصوتي ---------- */
 function startVoiceInput(cb, btn) {
@@ -695,7 +945,7 @@ function dictate(btn, t) {
 function groupsHTML(G) {
   return G.map(function (g) {
     return '<section class="card"><h3 class="card-t">' + g.t + '</h3>' + g.rows.map(function (row) {
-      return '<div class="' + (row.length > 1 ? 'pair' : 'one') + '">' + row.map(function (k) { return fieldHTML('h:' + k, UL[k], { sizes: HSIZES, multi: k === 'Teacher' }); }).join('') + '</div>';
+      return '<div class="' + (row.length > 1 ? 'pair' : 'one') + '">' + row.map(function (k) { return fieldHTML('h:' + k, UL[k], { multi: k === 'Teacher' }); }).join('') + '</div>';
     }).join('') + '</section>';
   }).join('');
 }
@@ -752,7 +1002,39 @@ function switchLang(lang) {
 }
 var pageNums = true;
 function setPageNums(on) { pageNums = !!on; changed(); }
-var BORDERS = ['page-border-pdf-exact', 'page-border-simple', 'page-border-double', 'page-border-dashed', 'page-border-ornate', 'page-border-none'];
+/* 17 إطاراً: 6 كلاسيكية + سميك + 10 زخارف تُولَّد بلون تختاره */
+function starPts(cx, cy, R0, r0, n) { var p = []; for (var i = 0; i < n * 2; i++) { var a = Math.PI * i / n - Math.PI / 2, rad = i % 2 ? r0 : R0; p.push((cx + rad * Math.cos(a)).toFixed(2) + ',' + (cy + rad * Math.sin(a)).toFixed(2)); } return p.join(' '); }
+function flowerSvg(R0) { var o = ''; for (var i = 0; i < 5; i++) { var a = 2 * Math.PI * i / 5 - Math.PI / 2; o += '<circle cx="' + (6 + R0 * 0.55 * Math.cos(a)).toFixed(2) + '" cy="' + (6 + R0 * 0.55 * Math.sin(a)).toFixed(2) + '" r="' + (R0 * 0.45).toFixed(2) + '"/>'; } return o + '<circle cx="6" cy="6" r="' + (R0 * 0.28).toFixed(2) + '" fill="#fff"/>'; }
+function leafSvg(R0) { return '<ellipse cx="6" cy="6" rx="' + R0 + '" ry="' + (R0 * 0.4).toFixed(2) + '" transform="rotate(45 6 6)"/><ellipse cx="6" cy="6" rx="' + R0 + '" ry="' + (R0 * 0.4).toFixed(2) + '" transform="rotate(-45 6 6)"/>'; }
+var FR = {
+  stars: { n: 'نجوم', c: '<polygon points="' + starPts(6, 6, 5.8, 2.4, 5) + '"/>', e: '<polygon points="' + starPts(6, 6, 4.4, 1.9, 5) + '"/>' },
+  roses: { n: 'ورود', c: flowerSvg(5.8), e: flowerSvg(4.4) },
+  diamonds: { n: 'معيّنات', c: '<polygon points="6,0.5 11.5,6 6,11.5 0.5,6"/>', e: '<polygon points="6,2 10,6 6,10 2,6"/>' },
+  circles: { n: 'دوائر', c: '<circle cx="6" cy="6" r="4.8" fill="none" stroke="C" stroke-width="1.6"/><circle cx="6" cy="6" r="2.1"/>', e: '<circle cx="6" cy="6" r="3.4"/>' },
+  islamic: { n: 'نجمة إسلامية', c: '<polygon points="' + starPts(6, 6, 5.8, 3.4, 8) + '"/>', e: '<polygon points="' + starPts(6, 6, 4.6, 2.8, 8) + '"/>' },
+  waves: { n: 'أمواج', c: '<circle cx="6" cy="6" r="3.2"/>', e: '<path d="M0 6Q3 1 6 6T12 6" fill="none" stroke="C" stroke-width="1.8"/>', rot: 1 },
+  greek: { n: 'مفتاح يوناني', c: '<rect x="1.6" y="1.6" width="8.8" height="8.8" fill="none" stroke="C" stroke-width="1.8"/><rect x="4.6" y="4.6" width="2.8" height="2.8"/>', e: '<path d="M0 10H10V2H3V7H7" fill="none" stroke="C" stroke-width="1.6"/>', rot: 1 },
+  zigzag: { n: 'متعرّج', c: '<polygon points="6,0.8 11.2,6 6,11.2 0.8,6"/>', e: '<path d="M0 9L3 3L6 9L9 3L12 9" fill="none" stroke="C" stroke-width="1.6"/>', rot: 1 },
+  leaves: { n: 'أوراق', c: leafSvg(5.6), e: leafSvg(4.4) },
+  dots: { n: 'نقاط', c: '<circle cx="6" cy="6" r="3.2"/>', e: '<circle cx="6" cy="6" r="1.7"/>' }
+};
+function frameTile(k, color) {
+  var d = FR[k], v = d.rot ? '<g transform="rotate(90 6 6)">' + d.e + '</g>' : d.e;
+  var sv = '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="C">';
+  [[0, 0], [24, 0], [0, 24], [24, 24]].forEach(function (p) { sv += '<g transform="translate(' + p[0] + ',' + p[1] + ')">' + d.c + '</g>'; });
+  sv += '<g transform="translate(12,0)">' + d.e + '</g><g transform="translate(12,24)">' + d.e + '</g><g transform="translate(0,12)">' + v + '</g><g transform="translate(24,12)">' + v + '</g></svg>';
+  return 'data:image/svg+xml,' + encodeURIComponent(sv.split('"C"').join('"' + color + '"'));
+}
+function buildFrameCSS() {
+  var css = ''; Object.keys(FR).forEach(function (k) { css += '.page-border-f-' + k + '{border:12px solid transparent!important;border-image:url("' + frameTile(k, settings.frameColor) + '") 12 round!important}\n'; });
+  $('frameCss').textContent = css;
+}
+var BORDER_DEF = [['page-border-pdf-exact', 'الأصلي'], ['page-border-simple', 'بسيط'], ['page-border-double', 'مزدوج'], ['page-border-dashed', 'متقطع'], ['page-border-ornate', 'مزخرف'], ['page-border-thick', 'سميك']]
+  .concat(Object.keys(FR).map(function (k) { return ['page-border-f-' + k, FR[k].n]; })).concat([['page-border-none', 'بلا إطار']]);
+var BORDERS = BORDER_DEF.map(function (b) { return b[0]; });
+function renderBorders() {
+  $('borderGrid').innerHTML = BORDER_DEF.map(function (b) { return '<button type="button" class="bopt" data-b="' + b[0] + '" onclick="setBorder(\'' + b[0] + '\')"><span class="bpv ' + b[0] + '"' + (b[0] === 'page-border-none' ? ' style="outline:1px dashed #cdd5e5"' : '') + '></span>' + b[1] + '</button>'; }).join('');
+}
 function updatePageBorder() {
   var paper = $('examPaper'); BORDERS.forEach(function (b) { paper.classList.remove(b); });
   paper.classList.add($('pageBorderSelect').value);
@@ -770,6 +1052,12 @@ function syncControls() {
   var bv = $('pageBorderSelect').value; document.querySelectorAll('#borderGrid .bopt').forEach(function (b) { b.classList.toggle('on', b.dataset.b === bv); });
   var sv = $('signatureShape').value; document.querySelectorAll('#shapeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.shape === sv); });
   document.querySelectorAll('#colorSeg button').forEach(function (b) { b.classList.toggle('on', (b.dataset.color === '1') === isColor); });
+  $('fontSel').value = settings.font;
+  document.querySelectorAll('#qStyleSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === settings.qStyle); });
+  document.querySelectorAll('#hdrStyleSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === settings.hdrStyle); });
+  $('frameColor').value = settings.frameColor;
+  var w = settings.wm; $('wmOn').checked = w.on; $('wmText').value = w.text; $('wmSize').value = w.size; $('wmOp').value = w.op; $('wmRot').value = w.rot; $('wmColor').value = w.color;
+  $('scTarget').value = settings.scoring.target || ''; $('scPick').value = settings.scoring.pick || '';
 }
 
 /* ---------- الأسئلة: المحرر ---------- */
@@ -800,15 +1088,21 @@ function imgHTML(q) {
 var SYM = {
   'رياضيات': ['²', '³', 'ⁿ', '√', '∛', '½', '⅓', '¼', '¾', '×', '÷', '±', '≠', '≈', '≤', '≥', 'π', '∞', '°', '′', '″', '∠', '△', '⊥', '∥', '∈', '∪', '∩', '∑', '∫', '→', '⇒', '⇔'],
   'علوم': ['₀', '₁', '₂', '₃', '₄', '₅', '⁺', '⁻', '→', '⇌', '↑', '↓', 'Δ', 'µ', 'Ω', 'α', 'β', 'γ', 'θ', 'λ', '°', '‰'],
-  'عام': ['✓', '✗', '☐', '○', '●', '■', '★', '(', ')', '[', ']', '«', '»', '؟', '،', '؛', '…', '–', '—']
+  'عام': ['✓', '✗', '☐', '○', '●', '■', '★', '(', ')', '[', ']', '«', '»', '؟', '،', '؛', '…', '–', '—'],
+  'معادلات': [['كسر', '$\\frac{a}{b}$'], ['أس', '$x^{2}$'], ['أسفل', '$x_{1}$'], ['جذر', '$\\sqrt{x}$'], ['طاقة حركة', '$KE=\\frac{1}{2}mv^{2}$'], ['الماء', '$H_{2}O$'], ['ثاني أكسيد الكربون', '$CO_{2}$'], ['تفاعل', '$2H_{2}+O_{2} \\rightarrow 2H_{2}O$'], ['مساحة الدائرة', '$A=\\pi r^{2}$']]
 };
 var symTab = 'رياضيات', lastField = null;
-document.addEventListener('focusin', function (e) { var t = e.target; if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text')) && t.closest && t.closest('#editor')) lastField = t; });
+document.addEventListener('focusin', function (e) {
+  var t = e.target; if (!t || !t.closest || !t.closest('#editor')) return;
+  if (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text')) lastField = t;
+  if (t.tagName === 'TEXTAREA' && t.dataset && t.dataset.t) { fmtT = t.dataset.t; refreshFmtBox(); }
+});
 function toggleSym() { var b = $('symBar'); b.hidden = !b.hidden; $('symBtn').classList.toggle('on', !b.hidden); if (!b.hidden) renderSym(); }
 function renderSym() {
   var noFocus = ' onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()"';
   $('symBar').innerHTML = '<div class="sym-tabs">' + Object.keys(SYM).map(function (k) { return '<button type="button"' + noFocus + ' class="' + (k === symTab ? 'on' : '') + '" onclick="setSymTab(\'' + k + '\')">' + k + '</button>'; }).join('') + '</div><div class="sym-grid">' +
-    SYM[symTab].map(function (s) { return '<button type="button"' + noFocus + ' onclick="insSym(this.textContent)">' + s + '</button>'; }).join('') + '</div>';
+    SYM[symTab].map(function (x) { var a = Array.isArray(x); return '<button type="button"' + noFocus + (a ? ' class="wide"' : '') + ' data-v="' + escapeHtml(a ? x[1] : x) + '" onclick="insSym(this.dataset.v)">' + escapeHtml(a ? x[0] : x) + '</button>'; }).join('') + '</div>' +
+    (symTab === 'معادلات' ? '<p class="hint" style="margin:6px 0 0">اكتب المعادلة بين علامتي $ $ ، مثل: $\\frac{1}{2}mv^{2}$ — الكسر \\frac{فوق}{تحت} · الأس ^{ } · الأسفل _{ } · الجذر \\sqrt{ }</p>' : '');
 }
 function setSymTab(t) { symTab = t; renderSym(); }
 function insSym(ch) {
@@ -886,7 +1180,8 @@ function kindHTML(q) {
   return '<div><span class="lab-s">نوع السؤال</span><div class="seg">' + KINDS.map(function (x) { return '<button type="button" class="' + (k === x[0] ? 'on' : '') + '" onclick="setKind(\'' + q.id + '\',\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div></div>';
 }
 function setKind(id, k) { var q = findQ(id); if (!q) return; q.kind = k; normQ(q); structural(); }
-function setQOptR(id, prop, val) { var q = findQ(id); if (!q) return; q[prop] = val; structural(); }
+function setQOptR(id, prop, val) { var q = findQ(id); if (!q) return; q[prop] = val; if (val && prop === 'quran') q.poem = false; if (val && prop === 'poem') q.quran = false; structural(); }
+function setQOptT(id, prop, val) { var q = findQ(id); if (!q) return; q[prop] = val; renderPaperQuestions(); changed(); }
 function segHTML(id, prop, cur, items) {
   return '<div class="seg">' + items.map(function (x) { return '<button type="button" class="' + (cur === x[0] ? 'on' : '') + '" onclick="setQOptR(\'' + id + '\',\'' + prop + '\',\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>';
 }
@@ -911,9 +1206,10 @@ function text2HTML(q, idx) {
 function setText2(id, idx, el) { var q = findQ(id); if (!q) return; q.subItems[idx].text2 = el.value; autogrow(el); renderPaperQuestions(); changed(); }
 
 function passageEditorHTML(q) {
-  if (!q.passage && !ui.pass[q.id]) return '<button type="button" class="link-btn" onclick="openPassage(\'' + q.id + '\')">' + ic('plus') + 'إضافة نص / قطعة قراءة</button>';
-  return '<div class="imgbox"><div class="sec-t"><span>نص / قطعة قراءة</span>' + chkHTML(q.id, 'poem', q.poem, 'شعر').replace('class="chk"', 'class="chk" style="margin:0"') + '</div>' +
-    '<textarea class="in grow" data-multi="1" rows="3" placeholder="' + (q.poem ? 'اكتب كل بيت في سطر، وافصل الصدر عن العجز بعلامة *' : 'الصق أو اكتب النص هنا') + '" oninput="setPassage(\'' + q.id + '\',this)">' + escapeHtml(q.passage) + '</textarea></div>';
+  if (!q.passage && !ui.pass[q.id]) return '<button type="button" class="link-btn lb-add" onclick="openPassage(\'' + q.id + '\')">' + ic('plus') + 'إضافة نص / قطعة قراءة / آية قرآنية</button>';
+  return '<div class="imgbox"><div class="sec-t"><span>نص / قطعة قراءة / آية</span></div><div class="chk-row">' + chkHTML(q.id, 'poem', q.poem, 'شعر') + chkHTML(q.id, 'quran', q.quran, 'آية قرآنية') + '</div>' +
+    '<textarea class="in grow" data-multi="1" rows="3" placeholder="' + (q.quran ? 'الصق الآية الكريمة بالرسم العثماني' : q.poem ? 'اكتب كل بيت في سطر، وافصل الصدر عن العجز بعلامة *' : 'الصق أو اكتب النص هنا') + '" oninput="setPassage(\'' + q.id + '\',this)">' + escapeHtml(q.passage) + '</textarea>' +
+    (q.quran ? '<input class="in" type="text" style="margin-top:8px" placeholder="اسم السورة ورقم الآية — مثل: الأنبياء: 30" value="' + escapeHtml(q.ref) + '" oninput="setQOptT(\'' + q.id + '\',\'ref\',this.value)"><p class="hint">تظهر الآية بخط المصحف داخل إطار أخضر بين ﴿ ﴾. انسخها من المصحف نفسه وراجعها قبل الطباعة.</p>' : '') + '</div>';
 }
 function openPassage(id) { ui.pass[id] = true; renderQuestionsEditor(); var ta = document.querySelector('.qcard[data-id="' + id + '"] textarea[data-multi][oninput^="setPassage"]'); if (ta) ta.focus(); }
 function setPassage(id, el) { var q = findQ(id); if (!q) return; q.passage = el.value; autogrow(el); renderPaperQuestions(); changed(); }
@@ -947,20 +1243,20 @@ function setAnsEach(id, on) { var q = findQ(id); if (!q) return; q.ans.each = on
 function qCardHTML(q, i) {
   var open = String(ui.openQ) === String(q.id), id = q.id;
   var head = '<div class="qhead"><button type="button" class="qmain" aria-expanded="' + open + '" onclick="toggleQ(\'' + id + '\')"><span class="qnum">' + (i + 1) + '</span><span class="qsum"><span class="qtitle">' + escapeHtml(q.title || 'سؤال بدون عنوان') + '</span><span class="qmeta">' + qMetaText(q) + '</span></span><span class="chev">' + ic('chev') + '</span></button>' +
-    '<div class="qtools"><button type="button" class="icon-btn" title="تحريك للأعلى" aria-label="تحريك للأعلى" ' + (i === 0 ? 'disabled' : '') + ' onclick="moveQuestion(' + i + ',-1)">' + ic('up') + '</button>' +
-    '<button type="button" class="icon-btn" title="تحريك للأسفل" aria-label="تحريك للأسفل" ' + (i === questions.length - 1 ? 'disabled' : '') + ' onclick="moveQuestion(' + i + ',1)">' + ic('down') + '</button>' +
-    '<button type="button" class="icon-btn" title="تكرار السؤال" aria-label="تكرار السؤال" onclick="duplicateQuestion(' + i + ')">' + ic('copy') + '</button>' +
-    '<button type="button" class="icon-btn danger" title="حذف السؤال" aria-label="حذف السؤال" onclick="deleteQuestion(\'' + id + '\')">' + ic('trash') + '</button></div></div>';
+    '<div class="qtools"><button type="button" class="icon-btn qt-up" title="تحريك للأعلى" aria-label="تحريك للأعلى" ' + (i === 0 ? 'disabled' : '') + ' onclick="moveQuestion(' + i + ',-1)">' + ic('up') + '</button>' +
+    '<button type="button" class="icon-btn qt-down" title="تحريك للأسفل" aria-label="تحريك للأسفل" ' + (i === questions.length - 1 ? 'disabled' : '') + ' onclick="moveQuestion(' + i + ',1)">' + ic('down') + '</button>' +
+    '<button type="button" class="icon-btn qt-copy" title="تكرار السؤال" aria-label="تكرار السؤال" onclick="duplicateQuestion(' + i + ')">' + ic('copy') + '</button>' +
+    '<button type="button" class="icon-btn danger qt-del" title="حذف السؤال" aria-label="حذف السؤال" onclick="deleteQuestion(\'' + id + '\')">' + ic('trash') + '</button></div></div>';
   var body = '';
   if (open) {
     var k = q.kind || 'list', lab = k === 'mcq' ? 'سؤال' : k === 'tf' ? 'عبارة' : k === 'match' ? 'زوج' : 'فرع';
     var subs = (q.subItems || []).map(function (s, idx) {
       var del = '<button type="button" class="icon-btn danger" title="حذف" aria-label="حذف" onclick="deleteSubItem(\'' + id + '\',' + idx + ')">' + ic('trash') + '</button>';
       var first = k === 'match' ? 'العمود الأول (' + (idx + 1) + ')' : lab + ' ' + (idx + 1);
-      return '<div class="sub">' + fieldHTML('s:' + id + ':' + idx, first, { sizes: SSIZES, score: k !== 'match', extra: del }) + (k === 'mcq' ? optsHTML(q, idx) : '') + (k === 'match' ? text2HTML(q, idx) : '') + '</div>';
+      return '<div class="sub">' + fieldHTML('s:' + id + ':' + idx, first, { score: k !== 'match', extra: del }) + (k === 'mcq' ? optsHTML(q, idx) : '') + (k === 'match' ? text2HTML(q, idx) : '') + '</div>';
     }).join('');
-    var items = k === 'table' ? tableEditorHTML(q) : '<div><div class="sec-t"><span>' + (k === 'mcq' ? 'الأسئلة' : k === 'tf' ? 'العبارات' : k === 'match' ? 'أزواج الربط' : 'فروع السؤال') + '</span><span><button type="button" class="link-btn" onclick="openBulk(\'' + id + '\')">' + ic('copy') + 'لصق</button><button type="button" class="link-btn" onclick="addSubItem(\'' + id + '\')">' + ic('plus') + 'إضافة</button></span></div>' + (subs || '<p class="hint" style="margin:0">لا توجد عناصر بعد.</p>') + '</div>';
-    body = '<div class="qbody">' + fieldHTML('q:' + id, 'عنوان السؤال', { sizes: QSIZES, score: true }) + kindHTML(q) + kindOptsHTML(q) +
+    var items = k === 'table' ? tableEditorHTML(q) : '<div><div class="sec-t"><span>' + (k === 'mcq' ? 'الأسئلة' : k === 'tf' ? 'العبارات' : k === 'match' ? 'أزواج الربط' : 'فروع السؤال') + '</span><span><button type="button" class="link-btn lb-paste" onclick="openBulk(\'' + id + '\')">' + ic('copy') + 'لصق</button><button type="button" class="link-btn lb-add" onclick="addSubItem(\'' + id + '\')">' + ic('plus') + 'إضافة</button></span></div>' + (subs || '<p class="hint" style="margin:0">لا توجد عناصر بعد.</p>') + '</div>';
+    body = '<div class="qbody">' + fieldHTML('q:' + id, 'عنوان السؤال', { score: true }) + kindHTML(q) + kindOptsHTML(q) +
       fieldHTML('n:' + id, 'توضيح إضافي (اختياري)', {}) + passageEditorHTML(q) + imgHTML(q) + items + ansEditorHTML(q) + '</div>';
   }
   return '<div class="qcard' + (open ? ' open' : '') + '" data-id="' + id + '">' + head + body + '</div>';
@@ -973,7 +1269,8 @@ function normQ(q) {
   if (['row', 'grid', 'col'].indexOf(q.optLayout) < 0) q.optLayout = 'row';
   if (['bracket', 'circle'].indexOf(q.tfMode) < 0) q.tfMode = 'bracket';
   if (['bracket', 'line'].indexOf(q.matchMode) < 0) q.matchMode = 'bracket';
-  q.tfFix = !!q.tfFix; q.poem = !!q.poem; q.passage = String(q.passage || '');
+  q.tfFix = !!q.tfFix; q.poem = !!q.poem; q.quran = !!q.quran; q.ref = String(q.ref || ''); q.passage = String(q.passage || '');
+  if (!/^\d{1,2}(\.\d)?px$/.test(String(q.noteSize))) q.noteSize = '14px';
   var a = (q.ans && typeof q.ans === 'object') ? q.ans : {};
   q.ans = { mode: ['none', 'lines', 'space'].indexOf(a.mode) >= 0 ? a.mode : 'none', n: cl(+a.n || 3, 1, 15), each: !!a.each };
   var t = (q.table && typeof q.table === 'object') ? q.table : {};
@@ -989,7 +1286,7 @@ function renderQuestionsEditor() {
   $('qCount').textContent = questions.length; growAll();
 }
 function toggleQ(id) {
-  var opening = String(ui.openQ) !== String(id); ui.openQ = opening ? id : null;
+  var opening = String(ui.openQ) !== String(id); ui.openQ = opening ? id : null; markSel();
   renderQuestionsEditor();
   if (opening) { var el = document.querySelector('.qcard[data-id="' + id + '"]'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 }
@@ -1007,6 +1304,7 @@ var QTYPES = [
   ['match', '⇄', 'مطابقة', 'عمودان للربط بينهما'],
   ['table', '▦', 'جدول', 'خلايا يملؤها الطالب'],
   ['read', '❝', 'قطعة قراءة', 'نص أو شعر ثم أسئلة عليه'],
+  ['ayah', '﴿﴾', 'آية قرآنية', 'آية بخط المصحف وأسئلة عليها'],
   ['calc', '∑', 'مسائل وحلول', 'مع فراغ للحل'],
   ['essay', '✎', 'سؤال مقالي', 'اشرح مع سطور للإجابة']
 ];
@@ -1014,13 +1312,14 @@ function renderSheet() {
   $('sheetList').innerHTML = QTYPES.map(function (t) { return '<button type="button" class="opt" onclick="createQuestion(\'' + t[0] + '\')"><span class="oi">' + (t[1] === '+' ? ic('plus') : t[1]) + '</span><span><b>' + t[2] + '</b><small>' + t[3] + '</small></span></button>'; }).join('');
 }
 function mkSub(text, extra) { return Object.assign(subDefaults(), { text: text }, extra || {}); }
-function buildQuestion(type) {
-  var en = currentLang === 'en-GB', n = questions.length + 1, q = qDefaults(), dl = '........................................', ds = '..........';
+function buildQuestion(type, nn) {
+  var en = currentLang === 'en-GB', n = nn || questions.length + 1, q = qDefaults(), dl = '........................................', ds = '..........';
   q.id = Date.now(); q.score = en ? '(15 marks)' : '(15 د)';
   var Q = en ? '?' : '؟';
   function list(k, suf, ex) { var a = []; for (var i = 1; i <= k; i++) a.push(mkSub(i + '- ' + dl + (suf || ''), ex ? ex() : null)); return a; }
   function opts() { return { opts: [ds, ds, ds, ds] }; }
   var B = {
+    ayah: function () { q.title = en ? 'Read the verse, then answer:' : G('اقرئي', 'اقرأ') + ' الآية الكريمة ثم ' + G('أجيبي', 'أجب') + ' عمّا يليها :'; q.passage = en ? 'Paste the verse here...' : 'الصق الآية هنا بالرسم العثماني...'; q.quran = true; q.subItems = list(2, ' ' + Q); },
     blank: function () { q.title = en ? 'Write the question title here:' : G('اكتبي', 'اكتب') + ' عنوان السؤال هنا :'; q.subItems = [mkSub(en ? '1- First part: __________________' : '1- الفرع الأول : __________________'), mkSub(en ? '2- Second part: __________________' : '2- الفرع الثاني : __________________')]; },
     mcq: function () { q.title = en ? 'Choose the correct answer:' : G('اختاري', 'اختر') + ' الإجابة الصحيحة :'; q.kind = 'mcq'; q.subItems = list(3, ' ' + Q, opts); },
     tf: function () { q.title = en ? 'Put (✓) for true and (✗) for false:' : G('ضعي', 'ضع') + ' علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة :'; q.kind = 'tf'; q.subItems = list(4); },
@@ -1117,12 +1416,16 @@ function applyTpl(id) {
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTpl(); });
 
-function addQuestion() { $('qSheet').hidden = false; }
+function addQuestion() { ui.addAfter = null; $('qSheet').hidden = false; }
+function addQuestionAfter(id) { ui.addAfter = id; $('qSheet').hidden = false; }
 function closeQSheet() { $('qSheet').hidden = true; }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeQSheet(); closeBulk(); } });
 function createQuestion(type) {
   closeQSheet();
-  var q = buildQuestion(type); normQ(q); questions.push(q); ui.openQ = q.id; showTab('questions'); structural();
+  var at = ui.addAfter != null ? questions.indexOf(findQ(ui.addAfter)) : -1;
+  var q = buildQuestion(type, at >= 0 ? at + 2 : 0); normQ(q);
+  if (at >= 0) questions.splice(at + 1, 0, q); else questions.push(q);
+  ui.addAfter = null; ui.openQ = q.id; showTab('questions'); structural();
   var el = document.querySelector('.qcard[data-id="' + q.id + '"]'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   toast('تمت إضافة السؤال ' + questions.length);
 }
@@ -1165,9 +1468,10 @@ function handleImageUpload(ev, id) {
 }
 
 /* ---------- أنواع الأسئلة: مولّدات HTML مشتركة بين الورقة وWord ---------- */
+function wordFont(dir) { return settings.font ? "'" + settings.font + "','Traditional Arabic','Times New Roman',serif" : (dir === 'rtl' ? "'Traditional Arabic','Amiri',serif" : "'Times New Roman',Times,serif"); }
 function ctx(mode) {
   var dir = $('examPaper').getAttribute('dir') || 'rtl', w = mode === 'word';
-  return { w: w, dir: dir, ff: w ? (dir === 'rtl' ? '"Traditional Arabic","Amiri",serif' : '"Times New Roman",Times,serif') : '', s: dir === 'rtl' ? 'right' : 'left', e: dir === 'rtl' ? 'left' : 'right', bd: w ? '1pt' : '1px', gap: w ? 'margin-top:8pt;' : '' };
+  return { w: w, dir: dir, ff: w ? wordFont(dir) : '', s: dir === 'rtl' ? 'right' : 'left', e: dir === 'rtl' ? 'left' : 'right', bd: w ? '1pt' : '1px', gap: w ? 'margin-top:8pt;' : '' };
 }
 function optLabels() { return currentLang === 'en-GB' ? ['a)', 'b)', 'c)', 'd)', 'e)', 'f)', 'g)', 'h)', 'i)', 'j)'] : ['أ -', 'ب -', 'ج -', 'د -', 'هـ -', 'و -', 'ز -', 'ح -', 'ط -', 'ي -']; }
 function sStyle(o, c) {
@@ -1194,6 +1498,10 @@ function tailAns(q, c) { return eachOn(q) ? '' : ansHTML(q, c); }
 
 function passageHTML(q, c) {
   if (!q.passage || !q.passage.trim()) return '';
+  if (q.quran) {
+    var qf = "'Amiri Quran','Amiri','Traditional Arabic',serif";
+    return '<div style="border:2px solid #0f6b4b;border-radius:10px;padding:10px 16px;margin:8px 0;text-align:center;font-family:' + qf + ';font-size:24px;line-height:2.1;">﴿ ' + escT(q.passage).replace(/\n/g, '<br>') + ' ﴾' + (q.ref && q.ref.trim() ? '<div style="font-size:15px;line-height:1.6;margin-top:2px;">[' + escT(q.ref) + ']</div>' : '') + '</div>';
+  }
   var box = 'border:' + c.bd + ' solid #000;padding:8px 12px;margin:8px 0;font-size:16px;line-height:1.7;' + (c.ff ? 'font-family:' + c.ff + ';' : '');
   if (q.poem) {
     var rows = q.passage.split('\n').filter(function (l) { return l.trim(); }).map(function (l) {
@@ -1263,13 +1571,15 @@ function kindBody(q, c) {
 function renderPaperQuestions() {
   var box = $('paperQuestionsContainer'); if (!box) return; unpaginate(); box.innerHTML = '';
   var c = ctx('paper');
-  questions.forEach(function (q) {
-    var qDiv = document.createElement('div'); qDiv.className = 'question-block';
+  if (questions.some(function (x) { return x.quran; })) loadFont('Amiri Quran');
+  questions.forEach(function (q, qi) {
+    var qDiv = document.createElement('div'); qDiv.className = 'question-block' + (String(q.id) === String(ui.openQ) ? ' sel' : '');
+    qDiv.dataset.qid = q.id; qDiv.style.setProperty('--qc', QC[qi % QC.length]);
     var qSize = q.fontSize || '17px';
     var qStyle = 'font-weight:' + (q.bold ? 'bold' : 'normal') + '; font-style:' + (q.italic ? 'italic' : 'normal') + '; text-decoration:' + (q.underline ? 'underline' : 'none') + '; color:' + (isColor ? (q.color || '#000000') : '#000000') + '; background-color:' + (isColor ? (q.bgColor || 'transparent') : 'transparent') + '; padding: 1px 4px;';
     var noteHTML = '';
     if (q.note) {
-      var nStyle = 'font-weight:' + (q.noteBold ? 'bold' : 'normal') + '; font-style:' + (q.noteItalic ? 'italic' : 'normal') + '; text-decoration:' + (q.noteUnderline ? 'underline' : 'none') + '; color:' + (isColor ? (q.noteColor || '#000000') : '#000000') + '; background-color:' + (isColor ? (q.noteBgColor || 'transparent') : 'transparent') + '; padding: 1px 6px;';
+      var nStyle = 'font-size:' + (q.noteSize || '14px') + ';font-weight:' + (q.noteBold ? 'bold' : 'normal') + '; font-style:' + (q.noteItalic ? 'italic' : 'normal') + '; text-decoration:' + (q.noteUnderline ? 'underline' : 'none') + '; color:' + (isColor ? (q.noteColor || '#000000') : '#000000') + '; background-color:' + (isColor ? (q.noteBgColor || 'transparent') : 'transparent') + '; padding: 1px 6px;';
       noteHTML = '<div class="q-note"><span style="' + nStyle + '">' + escT(q.note) + '</span></div>';
     }
     var imgH = '';
@@ -1290,8 +1600,8 @@ function renderPaperQuestions() {
       }
     } else subH = '<div class="subitems-list">' + kindBody(q, c) + '</div>';
     var pos = q.imgPos || 'afterNote';
-    qDiv.innerHTML = '<div class="q-row" style="font-size: ' + qSize + ';"><span style="' + qStyle + '">' + escT(q.title) + '</span>' + (q.score ? '<span class="q-score">' + escT(q.score) + '</span>' : '') + '</div>' +
-      (pos === 'beforeNote' ? imgH : '') + noteHTML + (pos === 'afterNote' ? imgH : '') + passageHTML(q, c) + subH + tailAns(q, c) + (pos === 'afterSub' ? imgH : '');
+    qDiv.innerHTML = '<span class="q-badge">' + qBadge(qi) + '</span><div class="q-row" style="font-size: ' + qSize + ';"><span style="' + qStyle + '">' + escT(settings.qStyle === 'boxed' ? stripQNum(q.title) : q.title) + '</span>' + (q.score ? '<span class="q-score">' + escT(q.score) + '</span>' : '') + '</div>' +
+      (pos === 'beforeNote' ? imgH : '') + noteHTML + (pos === 'afterNote' ? imgH : '') + passageHTML(q, c) + subH + tailAns(q, c) + (pos === 'afterSub' ? imgH : '') + qtbHTML(q.id);
     box.appendChild(qDiv);
   });
 }
@@ -1348,7 +1658,7 @@ function paginate() {
         host = document.createElement('div'); host.className = cls + ' pg-extra'; host.dir = p.dir;
         host.innerHTML = '<div class="paper-content-area"><div class="pq"></div></div>';
         var pq = host.querySelector('.pq'); pg.b.forEach(function (b) { pq.appendChild(b); });
-        scaler.appendChild(host);
+        scaler.appendChild(host); stylePage(host);
       }
       if (pageNums) { var n = document.createElement('div'); n.className = 'pg-num'; n.textContent = L ? 'Page ' + (i + 1) + ' of ' + pages.length : 'صفحة ' + (i + 1) + ' من ' + pages.length; host.appendChild(n); }
     });
@@ -1358,7 +1668,7 @@ function paginate() {
 }
 function measure() {
   var p = $('examPaper'); if (!p.clientHeight && !p.offsetHeight) return;
-  var r = paginate(); ui.pct = r.pct; ui.pages = r.pages; ui.tooBig = r.tooBig; fit();
+  var r = paginate(); ui.pct = r.pct; ui.pages = r.pages; ui.tooBig = r.tooBig; fit(); renderFloaters();
   var m = $('meter'); m.dataset.s = r.tooBig ? 'over' : (r.pct >= 98 && r.pages === 1 ? 'tight' : 'ok');
   $('meterFill').style.width = Math.min(100, r.pct) + '%';
   $('meterTxt').textContent = r.tooBig ? 'سؤال أطول من صفحة — قلّل محتواه' : r.pages > 1 ? r.pages + ' صفحات · آخر صفحة ' + Math.min(r.pct, 100) + '%' : (r.pct >= 98 ? 'الصفحة شبه ممتلئة (' + r.pct + '%)' : 'يملأ ' + r.pct + '% من الصفحة');
@@ -1367,10 +1677,10 @@ function measure() {
 /* ---------- الحفظ التلقائي ---------- */
 var saveTimer;
 function setSaveState(ok) { var s = $('saveState'); s.className = 'save-state' + (ok ? '' : ' err'); s.innerHTML = ok ? ic('check') + 'محفوظ تلقائياً' : ic('alert') + 'تعذّر الحفظ (الصور كبيرة)'; }
-function changed() { scheduleMeasure(); clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 500); }
+function changed() { scheduleMeasure(); updateScore(); clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 500); }
 function saveState() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ v: 1, lang: currentLang, g: gender, pn: pageNums, info: info, isColor: isColor, border: $('pageBorderSelect').value, shape: $('signatureShape').value, headerFields: headerFields, questions: questions }));
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, lang: currentLang, g: gender, pn: pageNums, info: info, isColor: isColor, border: $('pageBorderSelect').value, shape: $('signatureShape').value, headerFields: headerFields, questions: questions, settings: settings, floaters: floaters }));
     setSaveState(true);
   } catch (e) { setSaveState(false); }
 }
@@ -1402,9 +1712,22 @@ function loadState() {
     pageNums = s.pn !== false; gender = s.g === 'm' ? 'm' : 'f'; currentLang = s.lang === 'en-GB' ? 'en-GB' : 'ar-IQ'; isColor = s.isColor !== false;
     if (BORDERS.indexOf(s.border) >= 0) $('pageBorderSelect').value = s.border;
     if (['heart', 'rect', 'oval'].indexOf(s.shape) >= 0) $('signatureShape').value = s.shape;
+    if (s.settings && typeof s.settings === 'object') {
+      var ss = s.settings, st = settings;
+      if (typeof ss.font === 'string' && (ss.font === '' || FONTS.some(function (f) { return f[0] === ss.font; }))) st.font = ss.font;
+      if (ss.qStyle === 'boxed') st.qStyle = 'boxed';
+      if (ss.hdrStyle === 'cards') st.hdrStyle = 'cards';
+      if (typeof ss.frameColor === 'string' && HEX.test(ss.frameColor)) st.frameColor = ss.frameColor;
+      if (ss.wm && typeof ss.wm === 'object') { var sw = ss.wm; st.wm.on = !!sw.on; st.wm.text = String(sw.text || '').slice(0, 40); st.wm.size = clampN(sw.size, 30, 200, 90); st.wm.op = clampN(sw.op, 3, 50, 12); st.wm.rot = clampN(sw.rot, -90, 90, -30); if (typeof sw.color === 'string' && HEX.test(sw.color)) st.wm.color = sw.color; }
+      if (ss.scoring && typeof ss.scoring === 'object') { st.scoring.target = Math.max(0, +ss.scoring.target || 0); st.scoring.pick = Math.max(0, Math.floor(+ss.scoring.pick || 0)); }
+    }
+    if (Array.isArray(s.floaters)) floaters = s.floaters.filter(function (f) { return f && typeof f === 'object'; }).map(function (f) {
+      return { id: String(f.id || uid()), kind: ['img', 'rect', 'ellipse', 'line', 'arrow', 'tri'].indexOf(f.kind) >= 0 ? f.kind : 'rect', pg: Math.floor(clampN(f.pg, 0, 50, 0)), x: clampN(f.x, -2000, 3000, 100), y: clampN(f.y, -2000, 3000, 300), w: clampN(f.w, 8, 2000, 150), h: clampN(f.h, 8, 2000, 100), rot: clampN(f.rot, -720, 720, 0),
+        src: typeof f.src === 'string' && /^data:image\//.test(f.src) ? f.src : '', stroke: okColor(f.stroke, '#1d4fc4'), fill: okColor(f.fill, 'transparent'), sw: clampN(f.sw, 1, 20, 3) };
+    }).filter(function (f) { return f.kind !== 'img' || f.src; });
   } catch (e) { /* تجاهل بيانات تالفة */ }
   Object.keys(headerFields).forEach(function (k) { sanitizeTarget(headerFields[k], KM.h, '16px'); });
-  questions.forEach(function (q) { sanitizeTarget(q, KM.q, '17px'); sanitizeTarget(q, KM.n, null); q.subItems.forEach(function (x) { sanitizeTarget(x, KM.s, '15px'); }); });
+  questions.forEach(function (q) { sanitizeTarget(q, KM.q, '17px'); sanitizeTarget(q, KM.n, '14px'); q.subItems.forEach(function (x) { sanitizeTarget(x, KM.s, '15px'); }); });
 }
 function resetAll() {
   if (!confirm('سيتم مسح كل تعديلاتك وإعادة النموذج الأصلي. هل أنت متأكد؟')) return;
@@ -1415,16 +1738,16 @@ function resetAll() {
 /* ---------- التنقل ---------- */
 function showTab(name) {
   ui.tab = name;
-  document.querySelectorAll('.tab').forEach(function (b) { var on = b.dataset.tab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('.tab[data-tab]').forEach(function (b) { var on = b.dataset.tab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   document.querySelectorAll('.tabpane').forEach(function (p) { p.hidden = p.id !== 'pane-' + name; });
-  $('tabBody').scrollTop = 0; growAll();
+  $('tabBody').scrollTop = 0; $('fmtBox').hidden = name === 'page'; growAll();
 }
 function setPane(p) {
   $('app').dataset.pane = p;
   document.querySelectorAll('.mobile-nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.pane === p); });
   requestAnimationFrame(function () { fit(); measure(); });
 }
-function renderAll() { renderHeaderEditor(); renderQuestionsEditor(); updatePaper(); renderPaperQuestions(); syncControls(); scheduleMeasure(); }
+function renderAll() { renderHeaderEditor(); renderQuestionsEditor(); updatePaper(); renderPaperQuestions(); stylePages(); syncControls(); updateScore(); refreshFmtBox(); renderFlPanel(); scheduleMeasure(); }
 
 /* ---------- التصدير ---------- */
 function exportToPDF() {
@@ -1439,15 +1762,17 @@ var __origTitle = document.title;
 window.addEventListener('beforeprint', function () { document.title = ' '; });
 window.addEventListener('afterprint', function () { document.title = __origTitle; });
 function getInlineCss(f) { return `font-size:${f.size}; font-weight:${f.bold ? 'bold' : 'normal'}; font-style:${f.italic ? 'italic' : 'normal'}; text-decoration:${f.underline ? 'underline' : 'none'}; color:${isColor ? f.color : '#000000'}; background-color:${isColor ? f.bgColor : 'transparent'};`; }
-        function exportToWord() {
+        function exportToWord0() {
             var paper = document.getElementById('examPaper'); var dir = paper.getAttribute('dir') || 'rtl'; var cw = ctx('word');
-            var fontFamily = dir === 'rtl' ? '"Traditional Arabic", "Amiri", serif' : '"Times New Roman", Times, serif';
+            var fontFamily = wordFont(dir);
             var borderSelect = document.getElementById('pageBorderSelect').value;
-            var borderStyle = 'border: 2.5pt solid #000000;';
-            if (borderSelect === 'page-border-simple') borderStyle = 'border: 1pt solid #000000;';
-            else if (borderSelect === 'page-border-double') borderStyle = 'border: 3pt double #000000;';
-            else if (borderSelect === 'page-border-dashed') borderStyle = 'border: 1.5pt dashed #000000;';
+            var fcol = settings.frameColor || '#000000'; var borderStyle = 'border: 2.5pt solid ' + fcol + ';';
+            if (borderSelect === 'page-border-simple') borderStyle = 'border: 1pt solid ' + fcol + ';';
+            else if (borderSelect === 'page-border-double') borderStyle = 'border: 3pt double ' + fcol + ';';
+            else if (borderSelect === 'page-border-dashed') borderStyle = 'border: 1.5pt dashed ' + fcol + ';';
             else if (borderSelect === 'page-border-none') borderStyle = 'border: none;';
+            else if (borderSelect === 'page-border-thick') borderStyle = 'border: 4pt solid ' + fcol + ';';
+            else if (borderSelect.indexOf('page-border-f-') === 0) borderStyle = 'border: 3pt double ' + fcol + ';';
             var questionsHtml = '';
             questions.forEach(function(q, idx) {
                 var borderBottom = (idx < questions.length - 1) ? 'border-bottom: 1pt solid #000000; padding-bottom: 8pt; margin-bottom: 8pt;' : 'padding-bottom: 2pt;';
@@ -1462,7 +1787,7 @@ function getInlineCss(f) { return `font-size:${f.size}; font-weight:${f.bold ? '
                     });
                 }
                 if ((q.kind || 'list') !== 'list') subsHtml = kindBody(q, cw);
-                var noteCss = `font-family:${fontFamily}; font-size:13px; font-weight:${q.noteBold ? 'bold' : 'normal'}; font-style:${q.noteItalic ? 'italic' : 'normal'}; text-decoration:${q.noteUnderline ? 'underline' : 'none'}; color:${isColor ? (q.noteColor || '#000000') : '#000000'}; background-color:${isColor ? (q.noteBgColor || 'transparent') : 'transparent'}; padding:1pt 5pt;`;
+                var noteCss = `font-family:${fontFamily}; font-size:${q.noteSize || '14px'}; font-weight:${q.noteBold ? 'bold' : 'normal'}; font-style:${q.noteItalic ? 'italic' : 'normal'}; text-decoration:${q.noteUnderline ? 'underline' : 'none'}; color:${isColor ? (q.noteColor || '#000000') : '#000000'}; background-color:${isColor ? (q.noteBgColor || 'transparent') : 'transparent'}; padding:1pt 5pt;`;
                 var imgHtmlWord = '';
                 if (q.imgUrl) {
                     var alignWord = q.imgAlign === 'right' ? 'right' : (q.imgAlign === 'left' ? 'left' : 'center');
@@ -1483,6 +1808,318 @@ function getInlineCss(f) { return `font-size:${f.size}; font-weight:${f.bold ? '
         }
         
 
+/* ---------- الخطوط والتصميم ---------- */
+var FONTS = [
+  ['Amiri', 'أميري — نسخ كلاسيكي', 'Amiri:wght@400;700'],
+  ['Cairo', 'القاهرة — واضح عصري', 'Cairo:wght@400;600;700;800'],
+  ['Tajawal', 'تجوّل — عصري خفيف', 'Tajawal:wght@400;700;800'],
+  ['Almarai', 'المراعي — واضح للقراءة', 'Almarai:wght@400;700;800'],
+  ['Noto Naskh Arabic', 'نوتو نسخ', 'Noto+Naskh+Arabic:wght@400;700'],
+  ['Noto Kufi Arabic', 'نوتو كوفي', 'Noto+Kufi+Arabic:wght@400;700'],
+  ['Scheherazade New', 'شهرزاد — نسخ مصحفي', 'Scheherazade+New:wght@400;700'],
+  ['Lateef', 'لطيف — خط ناعم', 'Lateef:wght@400;700'],
+  ['Harmattan', 'هرمتان', 'Harmattan:wght@400;700'],
+  ['El Messiri', 'المسيري', 'El+Messiri:wght@400;700'],
+  ['Reem Kufi', 'ريم كوفي', 'Reem+Kufi:wght@400;700'],
+  ['Changa', 'تشانغا', 'Changa:wght@400;700'],
+  ['Markazi Text', 'مركزي', 'Markazi+Text:wght@400;700'],
+  ['Traditional Arabic', 'Traditional Arabic (خط النظام)', ''],
+  ['Times New Roman', 'Times New Roman (English)', ''],
+  ['Arial', 'Arial (English)', '']
+];
+var FONT_EXTRA = [['Amiri Quran', '', 'Amiri+Quran']];
+var loadedFonts = { 'Amiri': 1, 'Cairo': 1 };
+function loadFont(key) {
+  if (!key || loadedFonts[key]) return;
+  var f = FONTS.concat(FONT_EXTRA).filter(function (x) { return x[0] === key; })[0];
+  if (!f || !f[2]) return; loadedFonts[key] = 1;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[2] + '&display=swap';
+  l.onload = function () { if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleMeasure); setTimeout(scheduleMeasure, 900); };
+  document.head.appendChild(l);
+}
+function renderFontSel() { $('fontSel').innerHTML = '<option value="">الافتراضي (أميري للعربي / Times للإنجليزي)</option>' + FONTS.map(function (f) { return '<option value="' + escapeHtml(f[0]) + '">' + escapeHtml(f[1]) + '</option>'; }).join(''); }
+function stylePage(el) {
+  el.style.fontFamily = settings.font ? '"' + settings.font + '","Amiri","Traditional Arabic",serif' : '';
+  el.classList.toggle('qs-boxed', settings.qStyle === 'boxed');
+  el.classList.toggle('hdr-cards', settings.hdrStyle === 'cards');
+  var w = el.querySelector(':scope > .wm'); if (w) w.remove();
+  var wm = settings.wm;
+  if (wm.on && wm.text) {
+    w = document.createElement('div'); w.className = 'wm'; w.textContent = wm.text;
+    w.style.cssText = 'font-size:' + wm.size + 'px;opacity:' + (wm.op / 100) + ';color:' + wm.color + ';transform:translate(-50%,-50%) rotate(' + wm.rot + 'deg)';
+    el.insertBefore(w, el.firstChild);
+  }
+}
+function stylePages() { document.querySelectorAll('#scaler .a4-page').forEach(stylePage); scheduleMeasure(); }
+function setFont(v) { settings.font = v; loadFont(v); stylePages(); changed(); }
+function setQStyle(v) { settings.qStyle = v; stylePages(); renderPaperQuestions(); syncControls(); changed(); }
+function setHdrStyle(v) { settings.hdrStyle = v; stylePages(); syncControls(); changed(); }
+function setFrameColor(v) { settings.frameColor = v; document.documentElement.style.setProperty('--fc', v); buildFrameCSS(); changed(); }
+function setWm(p, v) { var w = settings.wm; if (p === 'on') w.on = !!v; else if (p === 'text') w.text = String(v).slice(0, 40); else if (p === 'color') w.color = v; else w[p] = +v; stylePages(); changed(); }
+
+/* ---------- مجموع الدرجات ---------- */
+function num(v) {
+  var t = String(v || '').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  var m = t.match(/\d+(?:[.,٫]\d+)?/); return m ? parseFloat(m[0].replace(/[,٫]/g, '.')) : 0;
+}
+function fmtN(n) { return String(Math.round(n * 100) / 100); }
+function qTotal(q) { var t = num(q.score); (q.subItems || []).forEach(function (x) { t += num(x.score); }); return t; }
+function scoreSum() {
+  var tots = questions.map(qTotal), k = settings.scoring.pick | 0;
+  if (k > 0 && k < tots.length) tots = tots.slice().sort(function (a, b) { return b - a; }).slice(0, k);
+  return tots.reduce(function (a, b) { return a + b; }, 0);
+}
+function updateScore() {
+  var sum = scoreSum(), t = settings.scoring.target || 0, cls = 'score-chip', msg = questions.length ? 'المجموع ' + fmtN(sum) : '';
+  if (questions.length && t > 0) {
+    if (Math.abs(sum - t) < 1e-9) { cls += ' ok'; msg += ' ✓ يطابق ' + fmtN(t); }
+    else { cls += ' bad'; msg += sum < t ? ' ⚠ ينقص ' + fmtN(t - sum) + ' عن ' + fmtN(t) : ' ⚠ يزيد ' + fmtN(sum - t) + ' عن ' + fmtN(t); }
+  }
+  [$('scoreChip'), $('scStatus')].forEach(function (c) { if (!c) return; c.className = cls; c.textContent = msg; });
+  var L = questions.map(function (q, i) { return 'س' + (i + 1) + ': ' + fmtN(qTotal(q)); }).join(' · ');
+  var k = settings.scoring.pick | 0;
+  $('scList').textContent = L ? L + (k > 0 && k < questions.length ? ' — يُحتسب أعلى ' + k + ' أسئلة فقط' : '') + '. (درجة السؤال + درجات فروعه)' : '';
+}
+function setScoring(p, v) { var n = parseFloat(v); n = isFinite(n) && n > 0 ? n : 0; settings.scoring[p] = p === 'pick' ? Math.floor(n) : n; updateScore(); changed(); }
+function scoreToInfo() {
+  var v = settings.scoring.target > 0 ? settings.scoring.target : scoreSum();
+  info.on = true; info.total.on = true; info.total.val = fmtN(v);
+  renderHeaderEditor(); updatePaper(); changed(); toast('تمت كتابة الدرجة ' + fmtN(v) + ' في سطر بيانات الطالب');
+}
+function renumberQuestions() {
+  var re = /^(\s*(?:س|Q)\s*)\d+/i;
+  questions.forEach(function (q, i) {
+    var f = function (m, a) { return a + (i + 1); };
+    if (re.test(q.title)) { q.title = q.title.replace(re, f); (q.subItems || []).forEach(function (x) { if (re.test(x.text)) x.text = x.text.replace(re, f); }); }
+  });
+  structural(); toast('تمت إعادة ترقيم الأسئلة');
+}
+
+/* ---------- أدوات السؤال على الورقة ---------- */
+var QC = ['#1d4fc4', '#e8730c', '#8a3fd1', '#12935a', '#d93a3a', '#0b8f8f'];
+var ORD_AR = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+function qBadge(i) { return currentLang === 'en-GB' ? 'Question ' + (i + 1) : 'السؤال ' + (ORD_AR[i] || (i + 1)); }
+function stripQNum(t) { return String(t).replace(/^\s*(?:س|Q)\s*\d+\s*[\/\\.\-:|]?\s*/i, ''); }
+function qtbHTML(id) {
+  var a = "'" + id + "'";
+  return '<div class="qtb no-print" onclick="event.stopPropagation()">' +
+    '<button type="button" class="qb qb-edit" title="تعديل نص السؤال" onclick="qEdit(' + a + ')">' + ic('edit') + 'تعديل</button>' +
+    '<button type="button" class="qb qb-up" title="تحريك للأعلى" onclick="qMoveId(' + a + ',-1)">' + ic('up') + '</button>' +
+    '<button type="button" class="qb qb-down" title="تحريك للأسفل" onclick="qMoveId(' + a + ',1)">' + ic('down') + '</button>' +
+    '<button type="button" class="qb qb-sub" title="إضافة فرع" onclick="qAddSub(' + a + ')">' + ic('plus') + 'فرع</button>' +
+    '<button type="button" class="qb qb-add" title="إضافة سؤال بعد هذا السؤال" onclick="addQuestionAfter(' + a + ')">' + ic('plus') + 'سؤال</button>' +
+    '<button type="button" class="qb qb-copy" title="تكرار السؤال" onclick="qDupId(' + a + ')">' + ic('copy') + '</button>' +
+    '<button type="button" class="qb qb-del" title="حذف السؤال" onclick="deleteQuestion(' + a + ')">' + ic('trash') + '</button></div>';
+}
+function markSel() { document.querySelectorAll('#scaler .question-block').forEach(function (b) { b.classList.toggle('sel', String(b.dataset.qid) === String(ui.openQ)); }); }
+function selectQ(id) {
+  if (String(ui.openQ) === String(id)) return;
+  ui.openQ = id; markSel(); showTab('questions'); renderQuestionsEditor();
+  var el = document.querySelector('.qcard[data-id="' + id + '"]'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function qEdit(id) {
+  ui.openQ = id; markSel(); showTab('questions'); renderQuestionsEditor();
+  if (window.matchMedia('(max-width:899px)').matches) setPane('edit');
+  var el = document.querySelector('.qcard[data-id="' + id + '"]'); if (el) el.scrollIntoView({ block: 'nearest' });
+  var ta = document.querySelector('textarea[data-t="q:' + id + '"]'); if (ta) ta.focus();
+}
+function qMoveId(id, d) { moveQuestion(questions.indexOf(findQ(id)), d); }
+function qDupId(id) { var i = questions.indexOf(findQ(id)); if (i >= 0) duplicateQuestion(i); }
+function qAddSub(id) { ui.openQ = id; showTab('questions'); addSubItem(id); }
+
+/* ---------- صور وأشكال حرّة على الورقة: تحريك وتكبير وتدوير ---------- */
+function flFind(id) { for (var i = 0; i < floaters.length; i++) if (String(floaters[i].id) === String(id)) return floaters[i]; return null; }
+function flInner(f) {
+  if (f.kind === 'img') return '<img alt="" draggable="false" src="' + escapeHtml(f.src) + '">';
+  var w = f.w, h = f.h, sw = f.sw, c = f.stroke, p = sw / 2 + 0.5;
+  var sv = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linejoin="round" stroke-linecap="round">';
+  if (f.kind === 'rect') sv += '<rect x="' + p + '" y="' + p + '" width="' + Math.max(1, w - 2 * p) + '" height="' + Math.max(1, h - 2 * p) + '" rx="4" fill="' + f.fill + '"/>';
+  else if (f.kind === 'ellipse') sv += '<ellipse cx="' + w / 2 + '" cy="' + h / 2 + '" rx="' + Math.max(1, w / 2 - p) + '" ry="' + Math.max(1, h / 2 - p) + '" fill="' + f.fill + '"/>';
+  else if (f.kind === 'tri') sv += '<polygon points="' + w / 2 + ',' + p + ' ' + (w - p) + ',' + (h - p) + ' ' + p + ',' + (h - p) + '" fill="' + f.fill + '"/>';
+  else if (f.kind === 'line') sv += '<line x1="' + p + '" y1="' + h / 2 + '" x2="' + (w - p) + '" y2="' + h / 2 + '"/>';
+  else { var hd = Math.min(h / 2, 10 + sw * 2), ex = w - p; sv += '<line x1="' + p + '" y1="' + h / 2 + '" x2="' + (ex - hd * 0.6) + '" y2="' + h / 2 + '"/><polygon points="' + ex + ',' + h / 2 + ' ' + (ex - hd * 1.3) + ',' + (h / 2 - hd * 0.7) + ' ' + (ex - hd * 1.3) + ',' + (h / 2 + hd * 0.7) + '" fill="' + c + '"/>'; }
+  return sv + '</svg>';
+}
+function applyFlGeom(el, f) {
+  el.style.left = f.x + 'px'; el.style.top = f.y + 'px'; el.style.width = f.w + 'px'; el.style.height = f.h + 'px'; el.style.transform = 'rotate(' + f.rot + 'deg)';
+  if (f.kind !== 'img') { var t = document.createElement('div'); t.innerHTML = flInner(f); el.replaceChild(t.firstChild, el.firstElementChild); }
+}
+function renderFloaters() {
+  document.querySelectorAll('#scaler .fl').forEach(function (e) { e.remove(); });
+  var pages = document.querySelectorAll('#scaler .a4-page'); if (!pages.length) return;
+  floaters.forEach(function (f) {
+    var host = pages[Math.min(f.pg, pages.length - 1)], d = document.createElement('div');
+    d.className = 'fl' + (String(ui.selFl) === String(f.id) ? ' sel' : ''); d.dataset.id = f.id;
+    d.innerHTML = flInner(f) + '<i class="fl-h fl-rs no-print" data-h="rs">◢</i><i class="fl-h fl-ro no-print" data-h="ro">⟳</i><i class="fl-h fl-x no-print" data-h="x">×</i>';
+    applyFlGeom(d, f); host.appendChild(d);
+  });
+}
+function selectFl(id) {
+  ui.selFl = id;
+  document.querySelectorAll('#scaler .fl').forEach(function (e) { e.classList.toggle('sel', id != null && String(e.dataset.id) === String(id)); });
+  renderFlPanel();
+}
+function renderFlPanel() {
+  var box = $('flPanel'); if (!box) return;
+  var f = ui.selFl != null ? flFind(ui.selFl) : null;
+  if (!f) { box.innerHTML = ''; return; }
+  var img = f.kind === 'img';
+  box.innerHTML = '<div class="fl-panel"><div class="fl-grid">' +
+    '<div><span class="lab-s">الصفحة</span><div class="stepper"><button type="button" onclick="flPage(-1)" aria-label="الصفحة السابقة">−</button><b>' + (f.pg + 1) + '</b><button type="button" onclick="flPage(1)" aria-label="الصفحة التالية">+</button></div></div>' +
+    '<div><span class="lab-s">التدوير: <b id="flRotV">' + Math.round(f.rot) + '°</b></span><div class="rng" style="margin:0"><input type="range" min="0" max="359" value="' + Math.round(((f.rot % 360) + 360) % 360) + '" oninput="flSet(\'rot\',this.value)"></div></div></div>' +
+    (img ? '' : '<div class="fl-grid"><label>لون الخط <input type="color" value="' + escapeHtml(f.stroke) + '" oninput="flSet(\'stroke\',this.value)"></label>' +
+      (f.kind === 'line' || f.kind === 'arrow' ? '<span></span>' : '<label>التعبئة <input type="color" value="' + (f.fill === 'transparent' ? '#ffffff' : escapeHtml(f.fill)) + '" oninput="flSet(\'fill\',this.value)"><button type="button" class="link-btn" onclick="flSet(\'fill\',\'transparent\');renderFlPanel()">بلا</button></label>') + '</div>' +
+      '<div style="margin-top:10px"><span class="lab-s">السماكة</span><div class="rng" style="margin:0"><input type="range" min="1" max="14" value="' + f.sw + '" oninput="flSet(\'sw\',this.value)"></div></div>') +
+    '<div class="fl-grid"><button type="button" class="btn sm" onclick="flDup()">' + ic('copy') + 'نسخ</button><button type="button" class="btn btn-danger sm" onclick="flDel()">' + ic('trash') + 'حذف</button></div></div>';
+}
+function flSet(p, v) {
+  var f = flFind(ui.selFl); if (!f) return;
+  if (p === 'rot') { f.rot = +v; var rv = $('flRotV'); if (rv) rv.textContent = Math.round(f.rot) + '°'; } else if (p === 'sw') f.sw = +v; else f[p] = v;
+  var el = document.querySelector('#scaler .fl[data-id="' + f.id + '"]'); if (el) applyFlGeom(el, f); changed();
+}
+function flPage(d) { var f = flFind(ui.selFl); if (!f) return; var n = document.querySelectorAll('#scaler .a4-page').length || 1; f.pg = Math.max(0, Math.min(n - 1, f.pg + d)); renderFloaters(); renderFlPanel(); changed(); }
+function flDel() { var f = flFind(ui.selFl); if (!f) return; floaters.splice(floaters.indexOf(f), 1); ui.selFl = null; renderFloaters(); renderFlPanel(); changed(); }
+function flDup() { var f = flFind(ui.selFl); if (!f) return; var c = JSON.parse(JSON.stringify(f)); c.id = uid(); c.x += 24; c.y += 24; floaters.push(c); ui.selFl = c.id; renderFloaters(); renderFlPanel(); changed(); }
+var FL_DEF = { rect: [180, 100], ellipse: [150, 100], line: [220, 16], arrow: [220, 30], tri: [130, 110] };
+function addFl(o) {
+  var f = Object.assign({ id: uid(), pg: 0, x: Math.round((PW - o.w) / 2), y: 380, rot: 0 }, o);
+  floaters.push(f); ui.selFl = f.id; renderFloaters(); renderFlPanel(); changed();
+  if (window.matchMedia('(max-width:899px)').matches) setPane('preview');
+  toast('اسحب العنصر على الورقة لتحريكه');
+}
+function addShape(kind) { var d = FL_DEF[kind]; addFl({ kind: kind, w: d[0], h: d[1], stroke: '#1d4fc4', fill: 'transparent', sw: 3, src: '' }); }
+function addFloatImage(ev) {
+  var file = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!file) return;
+  var rd = new FileReader();
+  rd.onload = function (e) {
+    var img = new Image();
+    img.onload = function () {
+      var sc = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * sc)); cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+      var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, cv.width, cv.height);
+      var keepAlpha = /png|gif|webp|svg/i.test(file.type), url = keepAlpha ? cv.toDataURL('image/png') : '';
+      if (!keepAlpha || url.length > 800000) { cx.globalCompositeOperation = 'destination-over'; cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); url = cv.toDataURL('image/jpeg', 0.85); }
+      var w = Math.min(280, cv.width);
+      addFl({ kind: 'img', w: w, h: Math.round(w * cv.height / cv.width), src: url, stroke: '#1d4fc4', fill: 'transparent', sw: 3 });
+    };
+    img.onerror = function () { toast('تعذّرت قراءة هذه الصورة'); };
+    img.src = e.target.result;
+  };
+  rd.readAsDataURL(file);
+}
+var flDrag = null;
+function initFloaterEvents() {
+  var sc = $('scaler');
+  sc.addEventListener('pointerdown', function (e) {
+    var hEl = e.target.closest ? e.target.closest('.fl-h') : null, el = e.target.closest ? e.target.closest('.fl') : null;
+    if (!el) { if (ui.selFl != null) selectFl(null); return; }
+    var f = flFind(el.dataset.id); if (!f) return;
+    e.preventDefault();
+    if (hEl && hEl.dataset.h === 'x') { ui.selFl = f.id; flDel(); return; }
+    if (String(ui.selFl) !== String(f.id)) selectFl(f.id);
+    var r = el.getBoundingClientRect();
+    flDrag = { f: f, el: el, mode: hEl ? hEl.dataset.h : 'mv', sx: e.clientX, sy: e.clientY, x0: f.x, y0: f.y, w0: f.w, h0: f.h, rot0: f.rot, cx: r.left + r.width / 2, cy: r.top + r.height / 2, sc: ui.scale || 1, pid: e.pointerId };
+    try { el.setPointerCapture(e.pointerId); } catch (x) { /* ok */ }
+  });
+  sc.addEventListener('pointermove', function (e) {
+    var d = flDrag; if (!d || e.pointerId !== d.pid) return;
+    var f = d.f, dx = (e.clientX - d.sx) / d.sc, dy = (e.clientY - d.sy) / d.sc;
+    if (d.mode === 'mv') {
+      f.x = Math.round(Math.max(-f.w + 30, Math.min(PW - 30, d.x0 + dx))); f.y = Math.round(Math.max(-f.h + 30, Math.min(PH - 30, d.y0 + dy)));
+    } else if (d.mode === 'rs') {
+      var a = d.rot0 * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a), lx = dx * cs + dy * sn, ly = -dx * sn + dy * cs;
+      var w1 = Math.max(20, d.w0 + lx), h1 = f.kind === 'img' ? w1 * d.h0 / d.w0 : Math.max(8, d.h0 + ly);
+      var c0x = d.x0 + d.w0 / 2, c0y = d.y0 + d.h0 / 2;
+      var px = c0x + (-d.w0 / 2) * cs - (-d.h0 / 2) * sn, py = c0y + (-d.w0 / 2) * sn + (-d.h0 / 2) * cs;
+      var c1x = px + (w1 / 2) * cs - (h1 / 2) * sn, c1y = py + (w1 / 2) * sn + (h1 / 2) * cs;
+      f.w = Math.round(w1); f.h = Math.round(h1); f.x = Math.round(c1x - f.w / 2); f.y = Math.round(c1y - f.h / 2);
+    } else if (d.mode === 'ro') {
+      var ang = Math.atan2(e.clientY - d.cy, e.clientX - d.cx) * 180 / Math.PI + 90; ang = ((Math.round(ang) % 360) + 360) % 360;
+      var near = Math.round(ang / 15) * 15; if (Math.abs(ang - near) <= 4) ang = near % 360;
+      f.rot = ang;
+    }
+    applyFlGeom(d.el, f);
+  });
+  function end(e) { var d = flDrag; if (!d || e.pointerId !== d.pid) return; flDrag = null; renderFlPanel(); changed(); }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  sc.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.question-block') : null;
+    if (b && !e.target.closest('.qtb') && !e.target.closest('.fl')) selectQ(b.dataset.qid);
+  });
+}
+
+/* ---------- حفظ كصورة PNG ومشاركة ---------- */
+function loadScriptOnce(src) {
+  return new Promise(function (res, rej) {
+    if (window.htmlToImage) return res();
+    var sc = document.createElement('script'); sc.src = src; sc.onload = function () { res(); }; sc.onerror = function () { rej(new Error('تعذّر تحميل أداة الصورة')); };
+    document.head.appendChild(sc);
+  });
+}
+function fileBase() { return (headerFields.ExamType.text || 'exam').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40) || 'exam'; }
+function dl(blob, name) {
+  var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+}
+async function renderPagesToBlobs() {
+  toast('جارٍ تجهيز الصورة…');
+  await loadScriptOnce('./vendor/html-to-image.js');
+  if (!$('examPaper').offsetHeight) setPane('preview');
+  fit(); measure();
+  var keepFl = ui.selFl; ui.selFl = null; renderFloaters();
+  document.querySelectorAll('#scaler .question-block.sel').forEach(function (x) { x.classList.remove('sel'); });
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  var pages = [].slice.call(document.querySelectorAll('#scaler .a4-page')), out = [];
+  try {
+    for (var i = 0; i < pages.length; i++) {
+      var blob = await htmlToImage.toBlob(pages[i], {
+        pixelRatio: 2, backgroundColor: '#ffffff', width: 794, height: 1123,
+        style: { transform: 'none', top: '0px', left: '0px', margin: '0px' },
+        filter: function (n) { return !(n.classList && n.classList.contains('no-print')); }
+      });
+      if (!blob) throw new Error('empty');
+      out.push(blob);
+    }
+  } finally { ui.selFl = keepFl; markSel(); renderFloaters(); }
+  return out;
+}
+async function exportToImage() {
+  try {
+    var blobs = await renderPagesToBlobs();
+    blobs.forEach(function (b, i) { setTimeout(function () { dl(b, fileBase() + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png'); }, i * 450); });
+    toast(blobs.length > 1 ? 'تم حفظ ' + blobs.length + ' صور (صفحة لكل صورة)' : 'تم حفظ الورقة كصورة');
+  } catch (e) { console.error(e); toast('تعذّر حفظ الصورة — حاول مرة أخرى'); }
+}
+var shareFiles = [];
+async function shareExam() {
+  try {
+    var blobs = await renderPagesToBlobs();
+    shareFiles = blobs.map(function (b, i) { return new File([b], fileBase() + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png', { type: 'image/png' }); });
+  } catch (e) { console.error(e); toast('تعذّر تجهيز الصورة للمشاركة'); return; }
+  var can = !!(navigator.share && navigator.canShare && navigator.canShare({ files: shareFiles })), txt = encodeURIComponent((headerFields.ExamType.text || 'ورقة امتحانية') + ' — مصمم الأسئلة');
+  $('shNative').hidden = !can;
+  $('shWa').href = 'https://wa.me/?text=' + txt;
+  $('shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(location.href.split('#')[0]) + '&text=' + txt;
+  $('shareSheet').hidden = false;
+}
+function closeShare() { $('shareSheet').hidden = true; }
+function doNativeShare() {
+  navigator.share({ files: shareFiles, title: headerFields.ExamType.text || 'ورقة امتحانية' }).then(closeShare).catch(function (e) { if (!e || e.name !== 'AbortError') toast('تعذّرت المشاركة'); });
+}
+function saveShared() { shareFiles.forEach(function (f, i) { setTimeout(function () { dl(f, f.name); }, i * 450); }); }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeShare(); });
+
+function initDesign() {
+  document.documentElement.style.setProperty('--fc', settings.frameColor);
+  buildFrameCSS(); renderBorders(); renderFontSel(); loadFont(settings.font); initFloaterEvents();
+}
+
+function exportToWord() {
+  __wordMode = true;
+  try { exportToWord0(); } finally { __wordMode = false; }
+  if (floaters.length || settings.wm.on) toast('الصور والأشكال الحرّة والعلامة المائية تظهر في PDF والصورة فقط');
+}
+
 /* ---------- تثبيت التطبيق ---------- */
 var deferredInstall = null;
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false; });
@@ -1491,7 +2128,7 @@ function installApp() { if (!deferredInstall) return; deferredInstall.prompt(); 
 
 /* ---------- التشغيل ---------- */
 (function init() {
-  loadState(); questions.forEach(normQ); renderSheet();
+  loadState(); questions.forEach(normQ); renderSheet(); initDesign();
   ui.openQ = questions.length ? questions[0].id : null;
   applyLangToPaper(); updatePageBorder();
   $('examPaper').classList.toggle('bw-mode', !isColor);
