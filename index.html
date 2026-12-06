@@ -406,6 +406,46 @@ select.in{padding-block:0;height:40px}
 a.opt{text-decoration:none;color:inherit}
 .opt.x-share .oi{background:#e3f6ec;color:#12935a}.opt.x-img .oi{background:#f2e9fd;color:#8a3fd1}.opt.x-wa .oi{background:#dcf8c6;color:#128c7e}.opt.x-tg .oi{background:#d9eefb;color:#229ed9}
 
+
+/* ============ شاشة البداية والمساعد (البوت) ============ */
+.btn-bot{background:#d6336c;border-color:#d6336c;color:#fff}.btn-bot:hover{background:#b8285a}
+.welcome{text-align:center;padding:20px 16px 16px}
+.welcome img{width:64px;height:64px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.welcome h2{margin:10px 0 2px;color:var(--brand-dk);font-size:20px}
+.welcome p{margin:0 0 14px;color:var(--ink2);font-weight:600}
+.wopt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border:2px solid var(--wc);background:color-mix(in srgb,var(--wc) 7%,#fff);border-radius:16px;padding:14px;margin-bottom:10px;transition:transform .08s,box-shadow .15s}
+.wopt:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--wc) 35%,transparent)}.wopt:active{transform:scale(.98)}
+.wopt .wi{width:54px;height:54px;border-radius:16px;background:var(--wc);color:#fff;display:grid;place-items:center;font-size:27px;flex:none}
+.wopt b{display:block;font-size:16px;color:var(--wc)}.wopt small{color:var(--ink2);font-size:12.5px;line-height:1.4}
+.w-manual{--wc:#1d4fc4}.w-bot{--wc:#d6336c}
+.welcome .chk{justify-content:center}
+.bot-bg{position:fixed;inset:0;z-index:42;background:rgba(10,25,60,.5);display:grid;place-items:center;padding:14px}
+.bot{width:min(560px,100%);height:min(760px,100%);background:#f4f6fb;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.bot-h{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#b8285a,#d6336c);color:#fff;padding:10px 12px;flex:none}
+.bot-h .av{width:38px;height:38px;border-radius:50%;background:#fff;color:#d6336c;display:grid;place-items:center;flex:none}
+.bot-h b{display:block;line-height:1.2}.bot-h small{opacity:.85;font-size:11.5px}
+.bot-h .icon-btn{color:#fff}.bot-h .icon-btn:hover{background:rgba(255,255,255,.2)!important;color:#fff!important}
+.bot-msgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.bm{display:flex}.bm.me{justify-content:flex-end}
+.bm .bb{max-width:88%;padding:9px 13px;border-radius:16px;line-height:1.65;font-weight:600;font-size:14px}
+.bm.bt .bb{background:#fff;border:1px solid var(--line);border-start-start-radius:4px;box-shadow:var(--sh)}
+.bm.me .bb{background:#d6336c;color:#fff;border-end-end-radius:4px;white-space:pre-wrap}
+.bm .bb small{display:block;color:var(--ink2);font-weight:600;font-size:12px;margin-top:3px;white-space:pre-line}
+.bchips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 2px 4px}
+.bchip{--bc:#1d4fc4;border:2px solid var(--bc);background:#fff;color:var(--bc);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;line-height:1.3}
+.bchip:nth-child(6n+2){--bc:#e8730c}.bchip:nth-child(6n+3){--bc:#12935a}.bchip:nth-child(6n+4){--bc:#8a3fd1}.bchip:nth-child(6n+5){--bc:#d93a3a}.bchip:nth-child(6n+6){--bc:#0b8f8f}
+.bchip:hover,.bchip.on{background:var(--bc);color:#fff}
+.bchip.go{--bc:#12794a;background:#12794a;color:#fff}
+.bprev{background:#fff;border:1px dashed var(--line2);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:15px;color:#000;direction:rtl;max-height:240px;overflow:auto}
+.bprev .question-block{border:0!important;cursor:default;padding:2px 0!important}
+.bot-in{display:flex;align-items:flex-end;gap:6px;padding:8px;background:#fff;border-top:1px solid var(--line);flex:none;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.bot-in textarea{flex:1;border:1.5px solid var(--line2);border-radius:14px;padding:9px 12px;min-height:44px;max-height:120px;resize:none;outline:none;line-height:1.5}
+.bot-in textarea:focus{border-color:#d6336c;box-shadow:0 0 0 3px rgba(214,51,108,.15)}
+.bot-in .mic{width:44px;height:44px}
+.bot-send{width:44px;height:44px;border-radius:50%;border:0;background:#d6336c;color:#fff;display:grid;place-items:center;flex:none}
+.bot-send .ic{transform:scaleX(-1)}
+@media(max-width:600px){.bot-bg{padding:0}.bot{height:100%;border-radius:0}}
+
 /* ============ الطباعة ============ */
 @media(max-width:480px){.lbl-short{display:none!important}}
 @page{size:A4 portrait;margin:0}
@@ -457,6 +497,8 @@ a.opt{text-decoration:none;color:inherit}
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></symbol>
 <symbol id="i-sign" viewBox="0 0 24 24"><path d="M3 21h18M6 17l9-9 3 3-9 9H6z"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 5v3M8.5 13h.01M15.5 13h.01M9 17h6"/><circle cx="12" cy="3.8" r="1.2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
 </defs></svg>
 
 <div class="app" id="app" data-pane="edit">
@@ -469,6 +511,7 @@ a.opt{text-decoration:none;color:inherit}
     <div class="top-actions">
       <span class="save-state" id="saveState"></span>
       <button type="button" class="btn btn-line" id="installBtn" hidden onclick="installApp()"><svg class="ic"><use href="#i-download"/></svg><span>تثبيت</span></button>
+      <button type="button" class="btn btn-bot" title="المساعد: يبني الأسئلة معك خطوة بخطوة" aria-label="المساعد" onclick="openBot()"><svg class="ic"><use href="#i-bot"/></svg><span class="lbl-long">المساعد</span></button>
       <button type="button" class="btn btn-word" title="تصدير ملف Word" aria-label="تصدير Word" onclick="exportToWord()"><svg class="ic"><use href="#i-word"/></svg><span class="lbl-long">Word</span></button>
       <button type="button" class="btn btn-img" title="حفظ الورقة كصورة PNG" aria-label="حفظ كصورة" onclick="exportToImage()"><svg class="ic"><use href="#i-image"/></svg><span class="lbl-long">صورة</span></button>
       <button type="button" class="btn btn-share" title="مشاركة عبر واتساب / تيليجرام" aria-label="مشاركة" onclick="shareExam()"><svg class="ic"><use href="#i-share"/></svg><span class="lbl-long">مشاركة</span></button>
@@ -519,6 +562,7 @@ a.opt{text-decoration:none;color:inherit}
         </div>
         <div id="questionsList"></div>
         <button type="button" class="btn btn-dashed" onclick="addQuestion()"><svg class="ic"><use href="#i-plus"/></svg>إضافة سؤال</button>
+        <button type="button" class="btn btn-dashed" style="margin-top:8px;color:#d6336c" onclick="openBot()">🤖 إضافة الأسئلة عن طريق المساعد (يسألك خطوة بخطوة)</button>
         <button type="button" class="btn btn-dashed" style="margin-top:8px" onclick="openTpl()">▤ نماذج جاهزة للمواد (عربي، رياضيات، علوم، إنجليزي…)</button>
       </div>
 
@@ -664,6 +708,33 @@ a.opt{text-decoration:none;color:inherit}
     <button type="button" class="on" data-pane="edit" onclick="setPane('edit')"><svg class="ic"><use href="#i-edit"/></svg>تحرير</button>
     <button type="button" data-pane="preview" onclick="setPane('preview')"><svg class="ic"><use href="#i-eye"/></svg>معاينة</button>
   </nav>
+</div>
+<div class="sheet-bg no-print" id="welcome" hidden>
+  <div class="sheet welcome" role="dialog" aria-modal="true" aria-label="طريقة كتابة الأسئلة">
+    <img src="./icon-192.png" alt="">
+    <h2>أهلاً بك أستاذي 👋</h2>
+    <p>كيف تحب أن تكتب أسئلة الامتحان؟</p>
+    <button type="button" class="wopt w-manual" onclick="chooseStart('manual')"><span class="wi">✍️</span><span><b>كتابة يدوية</b><small>تعدّل الورقة والأسئلة بنفسك مباشرة</small></span></button>
+    <button type="button" class="wopt w-bot" onclick="chooseStart('bot')"><span class="wi">🤖</span><span><b>عن طريق المساعد (البوت)</b><small>يسألك: ما السؤال الأول؟ ويعرض لك الأنواع والتنسيق ثم يجهّز الورقة</small></span></button>
+    <p class="hint" style="margin:6px 0 8px">🖊 في الحالتين تستطيع الكتابة بالقلم (من لوحة مفاتيح جهازك) أو بالصوت 🎤</p>
+    <label class="chk"><input type="checkbox" id="wlRemember"> تذكّر اختياري ولا تسألني ثانية</label>
+  </div>
+</div>
+<div class="bot-bg no-print" id="botPanel" hidden>
+  <div class="bot" role="dialog" aria-modal="true" aria-label="المساعد">
+    <div class="bot-h">
+      <span class="av"><svg class="ic"><use href="#i-bot"/></svg></span>
+      <div style="flex:1;min-width:0"><b>مساعد الأسئلة</b><small>يبني ورقتك خطوة بخطوة</small></div>
+      <button type="button" class="icon-btn" title="قائمة البداية" aria-label="قائمة البداية" onclick="botMenu()"><svg class="ic"><use href="#i-reset"/></svg></button>
+      <button type="button" class="icon-btn" title="إغلاق" aria-label="إغلاق" onclick="closeBot()"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="bot-msgs" id="botMsgs"></div>
+    <div class="bot-in">
+      <button type="button" class="icon-btn mic" id="botMic" title="إملاء صوتي" aria-label="إملاء صوتي" onclick="botVoice()"><svg class="ic"><use href="#i-mic"/></svg></button>
+      <textarea id="botIn" rows="1" placeholder="اكتب هنا أو اضغط الميكروفون…" onkeydown="botKey(event)" oninput="this.style.height='auto';this.style.height=Math.min(120,this.scrollHeight)+'px'"></textarea>
+      <button type="button" class="bot-send" title="إرسال" aria-label="إرسال" onclick="botSend()"><svg class="ic"><use href="#i-send"/></svg></button>
+    </div>
+  </div>
 </div>
 <div class="sheet-bg no-print" id="qSheet" hidden onclick="if(event.target===this)closeQSheet()">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="اختيار نوع السؤال">
@@ -2120,6 +2191,194 @@ function exportToWord() {
   if (floaters.length || settings.wm.on) toast('الصور والأشكال الحرّة والعلامة المائية تظهر في PDF والصورة فقط');
 }
 
+
+/* ============ شاشة البداية + المساعد (البوت) ============ */
+var bot = { started: false, q: null, type: null, n: 1, on: null, tgt: 'title', items: [], stem: '' };
+var ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+var TYPE_KW = { 'متعدد': 'mcq', 'اختيار': 'mcq', 'صح': 'tf', 'خطأ': 'tf', 'خطا': 'tf', 'فراغ': 'fill', 'أكمل': 'fill', 'اكمل': 'fill', 'علل': 'reason', 'علّل': 'reason', 'مطابق': 'match', 'وصل': 'match', 'جدول': 'table', 'قراءة': 'read', 'قطعة': 'read', 'نص': 'read', 'آية': 'ayah', 'اية': 'ayah', 'قرآن': 'ayah', 'مسأل': 'calc', 'مسال': 'calc', 'مقال': 'essay', 'اشرح': 'essay', 'فارغ': 'blank' };
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function initStart() {
+  var pref = lsGet('qd.start');
+  if (pref === 'bot') openBot(); else if (pref !== 'manual') $('welcome').hidden = false;
+}
+function chooseStart(m) {
+  if ($('wlRemember').checked) lsSet('qd.start', m);
+  $('welcome').hidden = true;
+  if (m === 'bot') openBot(); else { showTab('header'); setPane('edit'); }
+}
+function botMenu() { lsSet('qd.start', null); closeBot(); $('wlRemember').checked = false; $('welcome').hidden = false; }
+function openBot() { $('welcome').hidden = true; $('botPanel').hidden = false; if (!bot.started) botStart(); setTimeout(function () { $('botIn').focus(); }, 120); }
+function closeBot() { $('botPanel').hidden = true; }
+function botScroll() { var m = $('botMsgs'); m.scrollTop = m.scrollHeight; }
+function botSay(html, chips, ph) {
+  var d = document.createElement('div'); d.className = 'bm bt'; d.innerHTML = '<div class="bb">' + html + '</div>'; $('botMsgs').appendChild(d);
+  if (chips && chips.length) {
+    var row = document.createElement('div'); row.className = 'bchips';
+    chips.forEach(function (ch) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'bchip' + (ch[3] ? ' ' + ch[3] : ''); b.textContent = ch[0];
+      b.onclick = function () { if (!ch[2]) { row.remove(); botUser(ch[0]); } ch[1](b); };
+      row.appendChild(b);
+    });
+    $('botMsgs').appendChild(row);
+  }
+  if (ph !== undefined) $('botIn').placeholder = ph;
+  botScroll();
+}
+function botUser(t) { var d = document.createElement('div'); d.className = 'bm me'; d.innerHTML = '<div class="bb"></div>'; d.firstChild.textContent = t; $('botMsgs').appendChild(d); botScroll(); }
+function botKey(e) { if (e.key === 'Enter' && !e.shiftKey && !window.matchMedia('(pointer:coarse)').matches) { e.preventDefault(); botSend(); } }
+function botSend() {
+  var el = $('botIn'), t = el.value.trim(); if (!t) return;
+  el.value = ''; el.style.height = 'auto'; botUser(t);
+  document.querySelectorAll('#botMsgs .bchips:not(.keep)').forEach(function (r) { r.remove(); });
+  if (bot.on) bot.on(t); else botAskType();
+}
+function botVoice() { startVoiceInput(function (txt) { var el = $('botIn'); el.value = (el.value ? el.value + ' ' : '') + txt; el.dispatchEvent(new Event('input')); el.focus(); }, $('botMic')); }
+function botNum(s) { return String(s).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }); }
+function botLines(t) { return t.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+function botNumbered(arr) { return arr.map(function (x, i) { return /^\s*\d+\s*[-.)]/.test(botNum(x)) ? x : (i + 1) + '- ' + x; }); }
+function botEn() { return currentLang === 'en-GB'; }
+
+function botStart() {
+  bot.started = true;
+  botSay('أهلاً بك أستاذي 👋 أنا مساعد تصميم الأسئلة. أسألك خطوة خطوة وأبني لك الورقة، وتقدر في أي وقت تكتب بالقلم من لوحة مفاتيح جهازك أو تنطق بالميكروفون 🎤');
+  if (questions.length) botSay('في الورقة الآن <b>' + questions.length + '</b> أسئلة. ماذا تريد؟', [['ورقة جديدة فارغة', function () { if (confirm('سيُحذف ما في الورقة من أسئلة. هل تريد المتابعة؟')) { questions = []; ui.openQ = null; structural(); botHeaderAsk(); } else { botSay('حسناً، سنضيف إلى الورقة الحالية.'); botHeaderAsk(); } }], ['أضف إلى الورقة الحالية', botHeaderAsk]]);
+  else botHeaderAsk();
+}
+function botHeaderAsk() {
+  botSay('هل تريد ضبط بيانات الورقة أولاً (المدرسة، الامتحان، المادة، الصف)؟', [['نعم، أضبطها', function () { botHdr(0); }], ['لا، ابدأ بالأسئلة', botAskType]]);
+}
+var BOT_HDR = [['School', 'ما اسم المدرسة؟'], ['ExamType', 'ما عنوان الامتحان؟ (مثال: أسئلة امتحان نصف السنة)'], ['Subject', 'ما المادة؟'], ['Grade', 'ما الصف؟']];
+function botHdr(i) {
+  if (i >= BOT_HDR.length) { botSay('تم ضبط بيانات الورقة ✅'); botAskType(); return; }
+  var k = BOT_HDR[i][0];
+  botSay(BOT_HDR[i][1] + '<small>الحالي: ' + escapeHtml(headerFields[k].text) + '</small>', [['تخطّي (أبقِ الحالي)', function () { botHdr(i + 1); }]], 'اكتب أو انطق…');
+  bot.on = function (t) { headerFields[k].text = t; updatePaper(); changed(); botHdr(i + 1); };
+}
+function botAskType() {
+  var n = questions.length, ord = ORD[n] || ('رقم ' + (n + 1));
+  var chips = QTYPES.map(function (t) { return [t[2], function () { botType(t[0]); }]; });
+  if (n) chips.push(['📤 تصدير / طباعة / مشاركة', botExportMenu, false, 'go']);
+  botSay(n ? 'ماذا تريد <b>السؤال ' + ord + '</b>؟ اختر نوعه 👇' : 'ماذا تريد <b>السؤال الأول</b>؟ اختر نوعه 👇<small>أو اكتب نوعه مثل: اختيار من متعدد، صح وخطأ…</small>', chips, 'اكتب نوع السؤال…');
+  bot.on = function (t) {
+    var hit = null; QTYPES.forEach(function (q) { if (!hit && t.indexOf(q[2]) >= 0) hit = q[0]; });
+    if (!hit) Object.keys(TYPE_KW).forEach(function (k) { if (!hit && t.indexOf(k) >= 0) hit = TYPE_KW[k]; });
+    if (hit) botType(hit); else botSay('لم أفهم النوع 🤔 اختر من الأزرار أعلاه.');
+  };
+}
+function botType(t) {
+  bot.type = t; bot.n = questions.length + 1; bot.q = buildQuestion(t, bot.n); bot.tgt = 'title';
+  var def = bot.q.title.replace(/^(س\s*\d+\s*\/\s*|Q\d+\/\s*)/, '');
+  botSay('اكتب <b>نص السؤال</b> (التعليمات)، أو استخدم الصيغة الجاهزة:<small>«' + escapeHtml(def) + '»</small>', [['استخدم الصيغة الجاهزة', function () { botContent(); }]], 'نص السؤال…');
+  bot.on = function (t2) { bot.q.title = (botEn() ? 'Q' + bot.n + '/ ' : 'س ' + bot.n + '/ ') + t2; botContent(); };
+}
+function botContent() {
+  var t = bot.type, q = bot.q;
+  var linesStep = function (msg, ex, apply) {
+    botSay(msg + '<small>' + ex + '</small>', [['صيغة جاهزة (فقرات فارغة)', botScore]], 'اكتب الفقرات…');
+    bot.on = function (txt) { apply(botLines(txt)); botScore(); };
+  };
+  if (t === 'mcq') { bot.items = []; botMcqStem(); }
+  else if (t === 'tf') linesStep('اكتب <b>العبارات</b>، كل عبارة في سطر.', 'مثال:\nالشمس نجم.\nالقمر مصدر للضوء.', function (a) { q.subItems = botNumbered(a).map(function (x) { return mkSub(x); }); });
+  else if (t === 'fill') linesStep('اكتب <b>الجمل</b> واترك مكان الفراغ بنقاط (......)، كل جملة في سطر.', 'مثال:\nعاصمة العراق ......', function (a) { q.subItems = botNumbered(a).map(function (x) { return mkSub(x); }); });
+  else if (t === 'reason' || t === 'essay' || t === 'calc' || t === 'blank') linesStep('اكتب <b>الفقرات</b>، كل فقرة في سطر.', 'مثال:\nيطفو الخشب على الماء.\nتتشكل الرياح.', function (a) { q.subItems = botNumbered(a).map(function (x) { return mkSub(x); }); });
+  else if (t === 'match') {
+    botSay('اكتب <b>الأزواج</b>، كل زوج في سطر بهذا الشكل: العمود الأول = العمود الثاني<small>مثال:\nالفاعل = مرفوع\nالمفعول به = منصوب</small>', [['صيغة جاهزة', botScore]], 'الأزواج…');
+    bot.on = function (txt) { q.subItems = botLines(txt).map(function (l) { var p = l.split(/\s*=\s*|\s+[-–]\s+/); return mkSub(p[0] || '', { text2: p[1] || '' }); }); botScore(); };
+  } else if (t === 'table') {
+    botSay('اختر حجم الجدول (صفوف × أعمدة):', [[ '3 × 3', function () { botTable(3, 3); }], ['4 × 3', function () { botTable(4, 3); }], ['5 × 3', function () { botTable(5, 3); }], ['4 × 4', function () { botTable(4, 4); }], ['5 × 4', function () { botTable(5, 4); }], ['6 × 5', function () { botTable(6, 5); }]], 'أو اكتب: 4*3');
+    bot.on = function (txt) { var m = botNum(txt).match(/(\d+)\D+(\d+)/); if (m) botTable(Math.min(15, +m[1]), Math.min(8, +m[2])); else botSay('اكتب الحجم مثل 4*3 أو اختر من الأزرار.'); };
+  } else if (t === 'read' || t === 'ayah') {
+    botSay(t === 'ayah' ? 'الصق <b>الآية</b> بالرسم العثماني من المصحف (أنا لا أكتب نص الآيات من عندي حفاظاً على الدقة).' : 'اكتب أو الصق <b>النص / القطعة</b>:', [['سأكتبه لاحقاً في المحرر', function () { botPassageDone(); }]], 'النص…');
+    bot.on = function (txt) { q.passage = txt; if (t === 'ayah') { q.quran = true; botSay('اسم السورة ورقم الآية؟ (مثال: الأنبياء: 30)', [['تخطّي', botPassageDone]], 'السورة والآية…'); bot.on = function (r) { q.ref = r; botPassageDone(); }; } else botPassageDone(); };
+  }
+}
+function botPassageDone() {
+  botSay('اكتب <b>الأسئلة على النص</b>، كل سؤال في سطر:', [['بدون أسئلة الآن', botScore]], 'أسئلة النص…');
+  bot.on = function (txt) { bot.q.subItems = botNumbered(botLines(txt)).map(function (x) { return mkSub(x); }); botScore(); };
+}
+function botTable(r, c) {
+  var q = bot.q; q.table = { rows: r, cols: c, head: true, cells: [] };
+  for (var i = 0; i < r; i++) { var row = []; for (var j = 0; j < c; j++) row.push(''); q.table.cells.push(row); }
+  q.subItems = [];
+  botSay('اكتب <b>عناوين الأعمدة</b> مفصولة بفاصلة:<small>مثال: الاسم، العمر، الصف</small>', [['بدون عناوين', botScore]], 'عنوان1، عنوان2…');
+  bot.on = function (txt) { txt.split(/[,،\n]+/).forEach(function (h, j) { if (j < c) q.table.cells[0][j] = h.trim(); }); botScore(); };
+}
+function botMcqStem() {
+  var k = bot.items.length + 1;
+  botSay('اكتب <b>نص الفقرة ' + k + '</b>:', bot.items.length ? [['انتهيت من الفقرات', botScore, false, 'go']] : [['صيغة جاهزة (فقرات فارغة)', botScore]], 'نص الفقرة…');
+  bot.on = function (t) { bot.stem = t; botSay('اكتب <b>الخيارات الأربعة</b> مفصولة بفاصلة أو كل خيار في سطر:', [], 'خيار1، خيار2، خيار3، خيار4'); bot.on = function (o) { var opts = o.split(/[,،\n]+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4); while (opts.length < 4) opts.push('..........'); bot.items.push(mkSub(k + '- ' + bot.stem, { opts: opts })); botSay('تمت إضافة الفقرة ' + k + ' ✅', [['فقرة أخرى', botMcqStem], ['انتهيت من الفقرات', function () { botScore(); }, false, 'go']]); bot.on = null; }; };
+}
+function botScore() {
+  if (bot.type === 'mcq' && bot.items.length) bot.q.subItems = bot.items;
+  var chips = [2, 3, 4, 5, 6, 8, 10, 15, 20].map(function (n) { return [String(n), function () { botSetScore(n); }]; });
+  chips.push(['بدون درجة', function () { botSetScore(0); }]);
+  botSay('كم <b>درجة</b> هذا السؤال؟ (اختر أو اكتب رقماً)', chips, 'الدرجة…');
+  bot.on = function (t) { var m = botNum(t).match(/\d+(\.\d+)?/); if (m) botSetScore(+m[0]); else botSay('اكتب رقماً أو اختر من الأزرار.'); };
+}
+function botSetScore(n) {
+  var q = bot.q; q.score = n ? (botEn() ? '(' + n + ' marks)' : '(' + n + ' د)') : '';
+  normQ(q); questions.push(q); ui.openQ = null; structural();
+  botFmt(true);
+}
+/* التنسيق داخل المحادثة */
+var BOT_FMT = { 'غامق': ['bold'], 'عريض': ['bold'], 'مائل': ['italic'], 'خط': ['underline'], 'تحته خط': ['underline'], 'تحتة خط': ['underline'], 'تمييز': ['bg', '#ffff00'], 'اصفر': ['bg', '#ffff00'], 'أصفر': ['bg', '#ffff00'], 'بلا تمييز': ['bg', 'transparent'], 'أحمر': ['color', '#c00000'], 'احمر': ['color', '#c00000'], 'أزرق': ['color', '#1d4fc4'], 'ازرق': ['color', '#1d4fc4'], 'أخضر': ['color', '#0b7a44'], 'اخضر': ['color', '#0b7a44'], 'أسود': ['color', '#000000'], 'اسود': ['color', '#000000'], 'أكبر': ['size', 2], 'اكبر': ['size', 2], 'تكبير': ['size', 2], 'كبر': ['size', 2], 'أصغر': ['size', -2], 'اصغر': ['size', -2], 'تصغير': ['size', -2] };
+function botTargets() {
+  var q = bot.q, out = [];
+  if (bot.tgt === 'title' || bot.tgt === 'all') out.push({ o: q, K: KM.q });
+  if (bot.tgt === 'items' || bot.tgt === 'all') (q.subItems || []).forEach(function (s) { out.push({ o: s, K: KM.s }); });
+  return out;
+}
+function botApply(act) {
+  var T = botTargets(); if (!T.length) { toast('لا توجد فقرات لتنسيقها'); return; }
+  var p = act[0], v = act[1], first = T[0];
+  if (p === 'bold' || p === 'italic' || p === 'underline') v = !first.o[first.K[p]];
+  T.forEach(function (t) {
+    if (p === 'size') { var cur = parseFloat(t.o[t.K.size]) || 16; t.o[t.K.size] = Math.max(10, Math.min(40, cur + v)) + 'px'; }
+    else t.o[t.K[p]] = v;
+  });
+  structural(); setTimeout(botPreview, 450);
+}
+function botPreview() {
+  var box = document.getElementById('botPrev'); if (!box || !bot.q) return;
+  var src = document.querySelector('#scaler .question-block[data-qid="' + bot.q.id + '"]'); if (!src) return;
+  var pg = src.closest('.a4-page'), cls = pg ? pg.className.replace('a4-page', '') : '';
+  var cl = src.cloneNode(true); cl.querySelectorAll('.qtb').forEach(function (x) { x.remove(); });
+  box.innerHTML = '<div class="' + cls + ' pq" dir="rtl"></div>'; box.firstChild.appendChild(cl);
+}
+function botFmt(first) {
+  var old = document.getElementById('botPrev'); if (old) old.removeAttribute('id');
+  var tl = { title: 'العنوان', items: 'الفقرات', all: 'الكل' };
+  var mk = function (label, act) { return [label, function () { botApply(act); }, true]; };
+  var chips = [['🎯 ينطبق على: ' + tl[bot.tgt], function (b) { bot.tgt = bot.tgt === 'title' ? 'items' : bot.tgt === 'items' ? 'all' : 'title'; b.textContent = '🎯 ينطبق على: ' + tl[bot.tgt]; }, true, 'on'],
+    mk('غامق', BOT_FMT['غامق']), mk('مائل', BOT_FMT['مائل']), mk('تحته خط', BOT_FMT['خط']), mk('تمييز أصفر', BOT_FMT['تمييز']), mk('بلا تمييز', BOT_FMT['بلا تمييز']),
+    mk('لون أحمر', BOT_FMT['أحمر']), mk('لون أزرق', BOT_FMT['أزرق']), mk('لون أخضر', BOT_FMT['أخضر']), mk('لون أسود', BOT_FMT['أسود']), mk('تكبير', BOT_FMT['أكبر']), mk('تصغير', BOT_FMT['أصغر']),
+    ['تم ✓ لا أريد تنسيقاً', botDone, false, 'go']];
+  botSay((first ? 'تمت إضافة <b>السؤال ' + bot.n + '</b> إلى الورقة ✅<br>' : '') + 'هل تريد <b>تنسيقه</b>؟ اضغط ما تريد (يمكنك أيضاً كتابة: غامق، مائل، تمييز أصفر، أحمر، أكبر…)<div class="bprev" id="botPrev"></div>', chips, 'اكتب أمر التنسيق…');
+  document.querySelector('#botMsgs .bchips:last-child').classList.add('keep');
+  bot.on = function (t) {
+    if (/^(تم|انتهيت|لا|كفى|كفاية)/.test(t)) { botDone(); return; }
+    var hit = null, keys = Object.keys(BOT_FMT).sort(function (a, b) { return b.length - a.length; });
+    keys.forEach(function (k) { if (!hit && t.indexOf(k) >= 0) hit = BOT_FMT[k]; });
+    if (/الفقرات|الفروع/.test(t)) bot.tgt = 'items'; else if (/الكل|كل شيء/.test(t)) bot.tgt = 'all';
+    if (hit) { botApply(hit); botSay('تم ✔️'); } else botSay('لم أفهم الأمر 🤔 جرّب: غامق، مائل، تمييز أصفر، أحمر، أكبر… أو اكتب «تم».');
+    document.querySelectorAll('#botMsgs .bchips.keep').forEach(function (r) { r.classList.add('keep'); });
+  };
+  var fm = $('botMsgs').querySelectorAll('.bm.bt'); fm = fm[fm.length - 1];
+  var showTop = function () { $('botMsgs').scrollTop = fm.offsetTop - 8; };
+  showTop(); setTimeout(function () { botPreview(); showTop(); }, 450);
+}
+function botDone() {
+  document.querySelectorAll('#botMsgs .bchips.keep').forEach(function (r) { r.remove(); });
+  botSay('ممتاز 👏 ماذا بعد؟', [['➕ سؤال آخر', botAskType], ['👁 معاينة الورقة', function () { closeBot(); setPane('preview'); }], ['📤 تصدير / طباعة / مشاركة', botExportMenu, false, 'go'], ['✏️ فتح المحرر لتعديل أدق', function () { closeBot(); showTab('questions'); setPane('edit'); }]]);
+  bot.on = null;
+}
+function botExportMenu() {
+  var run = function (fn) { return function () { closeBot(); setPane('preview'); setTimeout(fn, 350); }; };
+  botSay('كيف تريد إخراج الورقة؟', [['📄 حفظ PDF', run(function () { toast('اختر «حفظ كـ PDF» من نافذة الطباعة'); exportToPDF(); })], ['🖨 طباعة', run(exportToPDF)], ['🖼 صورة', run(exportToImage)], ['📝 ملف Word', run(exportToWord)], ['📲 مشاركة (واتساب / تيليجرام)', run(shareExam)], ['رجوع', botDone]]);
+  bot.on = null;
+}
+
 /* ---------- تثبيت التطبيق ---------- */
 var deferredInstall = null;
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false; });
@@ -2128,7 +2387,7 @@ function installApp() { if (!deferredInstall) return; deferredInstall.prompt(); 
 
 /* ---------- التشغيل ---------- */
 (function init() {
-  loadState(); questions.forEach(normQ); renderSheet(); initDesign();
+  loadState(); questions.forEach(normQ); renderSheet(); initDesign(); initStart();
   ui.openQ = questions.length ? questions[0].id : null;
   applyLangToPaper(); updatePageBorder();
   $('examPaper').classList.toggle('bw-mode', !isColor);
