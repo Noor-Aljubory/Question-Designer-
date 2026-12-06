@@ -447,6 +447,18 @@ a.opt{text-decoration:none;color:inherit}
 .bot-send .ic{transform:scaleX(-1)}
 @media(max-width:600px){.bot-bg{padding:0}.bot{height:100%;border-radius:0}}
 
+
+@media(max-width:899px){
+  .fmtbox{margin:6px 8px 0;border-radius:12px}
+  .fmtbox-h{padding:3px 10px;font-size:12px}
+  .fmtbox-r{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:6px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .fmtbox-r::-webkit-scrollbar{display:none}
+  .fb{flex:none;min-width:46px;height:46px;font-size:18px}
+  .fb small{display:none}
+  .fb-i,.fb-nobg{width:46px;min-width:46px;height:46px}
+  .fb-size{flex:none;height:46px}.fb-size button{width:38px}
+  .fb-sw{width:20px;height:20px}
+}
 /* ============ الطباعة ============ */
 @media(max-width:480px){.lbl-short{display:none!important}}
 @page{size:A4 portrait;margin:0}
@@ -2256,17 +2268,18 @@ function botEn() { return currentLang === 'en-GB'; }
 function botStart() {
   bot.started = true;
   botSay('أهلاً بك أستاذي 👋 أنا مساعد تصميم الأسئلة. أسألك خطوة خطوة وأبني لك الورقة، وتقدر في أي وقت تكتب بالقلم من لوحة مفاتيح جهازك أو تنطق بالميكروفون 🎤');
-  if (questions.length) botSay('في الورقة الآن <b>' + questions.length + '</b> أسئلة. ماذا تريد؟', [['ورقة جديدة فارغة', function () { if (confirm('سيُحذف ما في الورقة من أسئلة. هل تريد المتابعة؟')) { questions = []; ui.openQ = null; structural(); botHeaderAsk(); } else { botSay('حسناً، سنضيف إلى الورقة الحالية.'); botHeaderAsk(); } }], ['أضف إلى الورقة الحالية', botHeaderAsk]]);
+  if (questions.length) botSay('في الورقة الآن <b>' + questions.length + '</b> أسئلة. ماذا تريد؟', [['ورقة جديدة فارغة', function () { if (confirm('سيُحذف ما في الورقة من أسئلة. هل تريد المتابعة؟')) { questions = []; ui.openQ = null; headerFields.Note.text = ''; headerFields.FooterName.text = ''; updatePaper(); structural(); botHeaderAsk(); } else { botSay('حسناً، سنضيف إلى الورقة الحالية.'); botHeaderAsk(); } }], ['أضف إلى الورقة الحالية', botHeaderAsk]]);
   else botHeaderAsk();
 }
 function botHeaderAsk() {
   botSay('هل تريد ضبط بيانات الورقة أولاً (المدرسة، الامتحان، المادة، الصف)؟', [['نعم، أضبطها', function () { botHdr(0); }], ['لا، ابدأ بالأسئلة', botAskType]]);
 }
-var BOT_HDR = [['School', 'ما اسم المدرسة؟'], ['ExamType', 'ما عنوان الامتحان؟ (مثال: أسئلة امتحان نصف السنة)'], ['Subject', 'ما المادة؟'], ['Grade', 'ما الصف؟']];
+var BOT_HDR = [['School', 'ما اسم المدرسة؟'], ['ExamType', 'ما عنوان الامتحان؟ (مثال: أسئلة امتحان نصف السنة)'], ['Subject', 'ما المادة؟'], ['Grade', 'ما الصف؟'], ['Note', 'ملاحظة تظهر أعلى الأسئلة؟ (مثال: الإجابة عن جميع الأسئلة)', 'بدون ملاحظة'], ['FooterName', 'اسمك ليظهر أسفل الورقة (اسم المدرّس/ة)؟', 'بدون اسم']];
 function botHdr(i) {
   if (i >= BOT_HDR.length) { botSay('تم ضبط بيانات الورقة ✅'); botAskType(); return; }
   var k = BOT_HDR[i][0];
-  botSay(BOT_HDR[i][1] + '<small>الحالي: ' + escapeHtml(headerFields[k].text) + '</small>', [['تخطّي (أبقِ الحالي)', function () { botHdr(i + 1); }]], 'اكتب أو انطق…');
+  var cur = headerFields[k].text, clr = BOT_HDR[i][2];
+  botSay(BOT_HDR[i][1] + (cur ? '<small>الحالي: ' + escapeHtml(cur) + '</small>' : ''), [[cur ? 'تخطّي (أبقِ الحالي)' : 'تخطّي', function () { botHdr(i + 1); }]].concat(clr && cur ? [[clr, function () { headerFields[k].text = ''; updatePaper(); changed(); botHdr(i + 1); }]] : []), 'اكتب أو انطق…');
   bot.on = function (t) { headerFields[k].text = t; updatePaper(); changed(); botHdr(i + 1); };
 }
 function botAskType() {
