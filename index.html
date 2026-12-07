@@ -459,6 +459,7 @@ a.opt{text-decoration:none;color:inherit}
   .fb-size{flex:none;height:46px}.fb-size button{width:38px}
   .fb-sw{width:20px;height:20px}
 }
+.na-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.na-row .seg{flex:1;max-width:240px}
 /* ============ الطباعة ============ */
 @media(max-width:480px){.lbl-short{display:none!important}}
 @page{size:A4 portrait;margin:0}
@@ -928,7 +929,7 @@ function R(t) {
   else o = findQ(p[1]);
   return o ? { o: o, K: KM[k], kind: k } : null;
 }
-function qDefaults() { return { id: 0, title: '', score: '', fontSize: '17px', bold: true, italic: false, underline: false, color: '#000000', bgColor: '#ffff00', note: '', noteBold: true, noteItalic: false, noteUnderline: false, noteColor: '#000000', noteBgColor: 'transparent', noteSize: '14px', quran: false, ref: '', imgUrl: '', imgWidth: '150', imgHeight: 'auto', imgAlign: 'center', imgPos: 'afterNote', subItems: [], kind: 'list', passage: '', poem: false, optLayout: 'row', tfMode: 'bracket', tfFix: false, matchMode: 'bracket', ans: { mode: 'none', n: 3, each: false }, table: { rows: 3, cols: 3, head: true, cells: [] } }; }
+function qDefaults() { return { id: 0, title: '', score: '', fontSize: '17px', bold: true, italic: false, underline: false, color: '#000000', bgColor: '#ffff00', note: '', noteAlign: 'right', noteBold: true, noteItalic: false, noteUnderline: false, noteColor: '#000000', noteBgColor: 'transparent', noteSize: '14px', quran: false, ref: '', imgUrl: '', imgWidth: '150', imgHeight: 'auto', imgAlign: 'center', imgPos: 'afterNote', subItems: [], kind: 'list', passage: '', poem: false, optLayout: 'row', tfMode: 'bracket', tfFix: false, matchMode: 'bracket', ans: { mode: 'none', n: 3, each: false }, table: { rows: 3, cols: 3, head: true, cells: [] } }; }
 function subDefaults() { return { text: '', score: '', fontSize: '15px', bold: true, italic: false, underline: false, color: '#000000', bgColor: 'transparent', opts: ['', '', '', ''], text2: '' }; }
 
 /* ---------- بناء حقل نص قابل للتنسيق ---------- */
@@ -1348,7 +1349,7 @@ function qCardHTML(q, i) {
     }).join('');
     var items = k === 'table' ? tableEditorHTML(q) : '<div><div class="sec-t"><span>' + (k === 'mcq' ? 'الأسئلة' : k === 'tf' ? 'العبارات' : k === 'match' ? 'أزواج الربط' : 'فروع السؤال') + '</span><span><button type="button" class="link-btn lb-paste" onclick="openBulk(\'' + id + '\')">' + ic('copy') + 'لصق</button><button type="button" class="link-btn lb-add" onclick="addSubItem(\'' + id + '\')">' + ic('plus') + 'إضافة</button></span></div>' + (subs || '<p class="hint" style="margin:0">لا توجد عناصر بعد.</p>') + '</div>';
     body = '<div class="qbody">' + fieldHTML('q:' + id, 'عنوان السؤال', { score: true }) + kindHTML(q) + kindOptsHTML(q) +
-      fieldHTML('n:' + id, 'توضيح إضافي (اختياري)', {}) + passageEditorHTML(q) + imgHTML(q) + items + ansEditorHTML(q) + '</div>';
+      fieldHTML('n:' + id, 'توضيح إضافي (اختياري)', {}) + noteAlignHTML(q) + passageEditorHTML(q) + imgHTML(q) + items + ansEditorHTML(q) + '</div>';
   }
   return '<div class="qcard' + (open ? ' open' : '') + '" data-id="' + id + '">' + head + body + '</div>';
 }
@@ -1362,6 +1363,7 @@ function normQ(q) {
   if (['bracket', 'line'].indexOf(q.matchMode) < 0) q.matchMode = 'bracket';
   q.tfFix = !!q.tfFix; q.poem = !!q.poem; q.quran = !!q.quran; q.ref = String(q.ref || ''); q.passage = String(q.passage || '');
   if (!/^\d{1,2}(\.\d)?px$/.test(String(q.noteSize))) q.noteSize = '14px';
+  if (['right', 'center', 'left'].indexOf(q.noteAlign) < 0) q.noteAlign = 'center';
   var a = (q.ans && typeof q.ans === 'object') ? q.ans : {};
   q.ans = { mode: ['none', 'lines', 'space'].indexOf(a.mode) >= 0 ? a.mode : 'none', n: cl(+a.n || 3, 1, 15), each: !!a.each };
   var t = (q.table && typeof q.table === 'object') ? q.table : {};
@@ -1671,7 +1673,7 @@ function renderPaperQuestions() {
     var noteHTML = '';
     if (q.note) {
       var nStyle = 'font-size:' + (q.noteSize || '14px') + ';font-weight:' + (q.noteBold ? 'bold' : 'normal') + '; font-style:' + (q.noteItalic ? 'italic' : 'normal') + '; text-decoration:' + (q.noteUnderline ? 'underline' : 'none') + '; color:' + (isColor ? (q.noteColor || '#000000') : '#000000') + '; background-color:' + (isColor ? (q.noteBgColor || 'transparent') : 'transparent') + '; padding: 1px 6px;';
-      noteHTML = '<div class="q-note"><span style="' + nStyle + '">' + escT(q.note) + '</span></div>';
+      noteHTML = '<div class="q-note" style="text-align:' + alignCssVal(q.noteAlign) + '"><span style="' + nStyle + '">' + escT(q.note) + '</span></div>';
     }
     var imgH = '';
     if (q.imgUrl) {
@@ -1890,7 +1892,7 @@ function getInlineCss(f) { return `font-size:${f.size}; font-weight:${f.bold ? '
                     imgHtmlWord = '<div style="text-align:' + alignWord + '; margin:4pt 0;"><img src="' + q.imgUrl + '" width="' + Math.round(imgPt / 0.75) + '" style="width:' + imgPt + 'pt; height:auto;" /></div>';
                 }
                 var pos = q.imgPos || 'afterNote';
-                questionsHtml += '<div style="' + borderBottom + '"><table style="width:100%; border-collapse:collapse;"><tr><td style="text-align:' + (dir === 'rtl' ? 'right' : 'left') + ';"><span style="' + qCss + '">' + escT(q.title) + '</span></td>' + (q.score ? '<td style="font-family:' + fontFamily + '; font-size:14px; font-weight:bold; text-align:' + (dir === 'rtl' ? 'left' : 'right') + '; width:55pt; white-space:nowrap;">' + escT(q.score) + '</td>' : '') + '</tr></table>' + (pos === 'beforeNote' ? imgHtmlWord : '') + (q.note ? '<div style="text-align:center; margin:4pt 0;"><span style="' + noteCss + '">' + escT(q.note) + '</span></div>' : '') + (pos === 'afterNote' ? imgHtmlWord : '') + passageHTML(q, cw) + subsHtml + tailAns(q, cw) + (pos === 'afterSub' ? imgHtmlWord : '') + '</div>';
+                questionsHtml += '<div style="' + borderBottom + '"><table style="width:100%; border-collapse:collapse;"><tr><td style="text-align:' + (dir === 'rtl' ? 'right' : 'left') + ';"><span style="' + qCss + '">' + escT(q.title) + '</span></td>' + (q.score ? '<td style="font-family:' + fontFamily + '; font-size:14px; font-weight:bold; text-align:' + (dir === 'rtl' ? 'left' : 'right') + '; width:55pt; white-space:nowrap;">' + escT(q.score) + '</td>' : '') + '</tr></table>' + (pos === 'beforeNote' ? imgHtmlWord : '') + (q.note ? '<div style="text-align:' + alignCssVal(q.noteAlign) + '; margin:4pt 0;"><span style="' + noteCss + '">' + escT(q.note) + '</span></div>' : '') + (pos === 'afterNote' ? imgHtmlWord : '') + passageHTML(q, cw) + subsHtml + tailAns(q, cw) + (pos === 'afterSub' ? imgHtmlWord : '') + '</div>';
             });
             var noteVisible = headerFields.Note.text.trim() !== "";
             var footerVisible = headerFields.Teacher.text.trim() !== "" || headerFields.FooterLabel.text.trim() !== "" || headerFields.FooterName.text.trim() !== "";
@@ -2415,6 +2417,15 @@ function botExportMenu() {
   vv.addEventListener('resize', fitBot); vv.addEventListener('scroll', fitBot);
 })();
 function showStartChoice() { lsSet('qd.start', null); $('wlRemember').checked = false; $('welcome').hidden = false; }
+
+/* ---------- محاذاة التوضيح ---------- */
+function alignCssVal(a) { var rtl = currentLang !== 'en-GB'; return a === 'right' ? (rtl ? 'right' : 'right') : a === 'left' ? 'left' : 'center'; }
+function noteAlignHTML(q) {
+  var id = q.id, a = q.noteAlign || 'center';
+  var b = function (v, icon, t) { return '<button type="button" class="' + (a === v ? 'on' : '') + '" aria-pressed="' + (a === v) + '" onclick="setNoteAlign(\'' + id + '\',\'' + v + '\')"><svg class="ic"><use href="#' + icon + '"/></svg>' + t + '</button>'; };
+  return '<div class="na-row"><span class="lab-s" style="margin:0">محاذاة التوضيح</span><div class="seg">' + b('right', 'i-a-r', 'يمين') + b('center', 'i-a-c', 'وسط') + b('left', 'i-a-l', 'يسار') + '</div></div>';
+}
+function setNoteAlign(id, v) { var q = findQ(id); if (!q) return; q.noteAlign = v; structural(); }
 /* ---------- نسخة احتياطية ---------- */
 function backupSave() {
   try {
