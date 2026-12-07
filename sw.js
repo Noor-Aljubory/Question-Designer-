@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exam-designer-pwa-v6';
+const CACHE_NAME = 'exam-designer-pwa-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
